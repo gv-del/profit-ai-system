@@ -6,12 +6,12 @@
  *   CORREO | DÍA Y HORA | DESCARGO LA SKILL | CHECK OUT
  * Columnas opcionales: si las agregas en la fila 1, también se llenan solas:
  *   VIO NIVELES | WHATSAPP | VIO VIDEO | PAGÓ | AGENDÓ CITA | ACCESO ENVIADO | ORIGEN
- * KIT ENVIADO se agrega sola: palomita cuando se le mandó el correo con el kit (la nota guarda cada envío).
+ * KIT ENVIADO se agrega sola: palomita cuando se le mandó el correo con su acceso gratis al Diagnóstico (la nota guarda cada envío).
  * VISITAS y ÚLTIMA VISITA se agregan solas al final de la fila 1 si no existen:
  *   cuentan cuántas veces entró cada correo (al registrarse y cada vez que regresa).
  * Pestaña HISTORIAL (se crea sola): una fila por cada cosa que hace cada correo, con fecha y hora.
  *
- * Correo de bienvenida (Nivel 1 Kit de Utilidad US$97 o Nivel 2 sistema completo US$497): al llegar el evento "pago" con su número de
+ * Correo de bienvenida (Nivel 1 US$97, Nivel 2 US$497 o Nivel 3 US$2,424): al llegar el evento "pago" con su número de
  * pedido, el script confirma con PayPal que el pedido está cobrado por el monto
  * correcto y manda el correo (archivo Correo.html de este mismo proyecto).
  * Sin las llaves de PayPal en Propiedades del script NO manda nada: así nadie
@@ -37,17 +37,16 @@ const COLUMNAS = {
 const ACCESO = {
   WHATSAPP: 'https://wa.me/522223288421',   // dudas por WhatsApp
 };
-// ---- Correo con el kit de diagnóstico ----
+// ---- Correo gratis: un solo botón al registro en la plataforma (Diagnóstico de Rentabilidad) ----
 // Se manda cada vez que alguien deja su correo; se salta si ese correo lo recibió hace menos de 5 minutos.
+// El botón "Crear mi cuenta" lleva el enlace de registro del curso gratis en la plataforma. Ese enlace lleva una clave:
+// va en Propiedades del script como DIAGNOSTICO_REGISTRO_URL, nunca aquí (este archivo es público en GitHub).
+// Sin esa propiedad el correo no se manda.
 const KIT = {
-  LINK_VIDEO: 'https://youtu.be/CJNnyfTbQog',   // video de cómo usar el agente (YouTube oculto). Sin este enlace el correo no se manda.
-  LINK_AGENTE: 'https://profitaisystem.gerardovilla.mx/descargas/pas-diagnostico-rentabilidad-v1-8-10.zip',
-  LINK_GUIA: 'https://profitaisystem.gerardovilla.mx/descargas/guia-de-reportes-profit-ai-system.pdf',
-  LINK_EXCEL: 'https://profitaisystem.gerardovilla.mx/descargas/plantilla-de-costos-profit-ai-system.xlsx',
-  LINK_SIGUIENTE: 'https://profitaisystem.gerardovilla.mx/sistema.html#niveles',   // botón "Ver qué sigue": los 3 niveles
+  LINK_SIGUIENTE: 'https://profitaisystem.gerardovilla.mx/sistema.html#niveles',   // botón "Ver los niveles": los 3 niveles
 };
 // Lo que se vende por PayPal, según el monto cobrado. curso = slug del curso en la plataforma de cursos.
-// Los montos deben ser los mismos que N1_MONTO y N2_MONTO en assets/config.js del sitio.
+// Los montos deben ser los mismos que N1_MONTO, N2_MONTO y N3_MONTO en assets/config.js del sitio.
 const MONEDA = 'USD';
 const PRODUCTOS = {
   // El Kit se entrega con el enlace de registro de su curso en la plataforma. El enlace lleva una clave:
@@ -58,8 +57,11 @@ const PRODUCTOS = {
   '497.00': { nivel: 'Nivel 2', nombre: 'Profit AI System completo', precio: 'US$497', curso: 'profit-ai-system',
     agentes: 'Diagnóstico de Rentabilidad · El de Merca · El de Nuevos Clientes · El Estratega · El de Contenido · La de Diseño · El del Almacén',
     extra: '' },
+  // Nivel 3: pago directo. Mismo curso que el Nivel 2; además llega un aviso [NIVEL 3] a cursos@ para arrancar la implementación.
+  '2424.00': { nivel: 'Nivel 3', nombre: 'Profit AI System · Lo hacemos juntos', precio: 'US$2,424', curso: 'profit-ai-system', avisar: true,
+    agentes: 'Diagnóstico de Rentabilidad · El de Merca · El de Nuevos Clientes · El Estratega · El de Contenido · La de Diseño · El del Almacén',
+    extra: 'En menos de 24 horas hábiles nos ponemos en contacto contigo para arrancar tu implementación y tu Cerebro.' },
 };
-const CITA_URL = 'https://calendly.com/cursos-summaproducts/profit-ai-system';
 function productoDe(monto) { return monto && monto.currency_code === MONEDA ? PRODUCTOS[monto.value] || null : null; }
 // ---- Plataforma de cursos (cursos.gerardovilla.mx) ----
 // Con PLATAFORMA_URL y PLATAFORMA_SECRETO en Propiedades del script, el pago da de alta al alumno en la
@@ -186,6 +188,16 @@ function enviarAcceso(email, pedido) {
   MailApp.sendEmail({ to: para, name: REMITENTE, replyTo: RESPONDER_A, subject: 'Tu acceso a ' + prod.nombre + ' · ' + prod.nivel, htmlBody: html,
     body: 'Tu acceso a ' + prod.nombre + '. ' + TEXTOS_ACCESO[acceso.modo].titulo + ' (' + prod.agentes + '): ' + acceso.enlace + ' · ¿Dudas? WhatsApp: ' + ACCESO.WHATSAPP });
   props.setProperty(clave, new Date().toISOString());
+  if (prod.avisar) {                 // Nivel 3: aviso al equipo con los datos de contacto que dio en PayPal
+    const pg = orden.payer || {}, nom = pg.name || {};
+    const nombre = [nom.given_name, nom.surname].filter(String).join(' ');
+    const tel = ((pg.phone || {}).phone_number || {}).national_number || '';
+    MailApp.sendEmail({ to: RESPONDER_A, name: REMITENTE, subject: '[NIVEL 3] Pago recibido · ' + (nombre || email),
+      body: 'Nuevo cliente del Nivel 3 (' + prod.nombre + ', ' + prod.precio + ').\n\n'
+        + 'Nombre: ' + (nombre || 'no lo dio') + '\nCorreo del registro: ' + email + '\nCorreo de PayPal: ' + (pagador || 'el mismo')
+        + '\nTeléfono: ' + (tel || 'no lo dio en PayPal') + '\nPedido de PayPal: ' + pedido + '\n\n'
+        + 'Ya tiene acceso a la plataforma. Contáctalo en menos de 24 horas hábiles para arrancar su implementación y su Cerebro.' });
+  }
   return 'enviado';
 }
 
@@ -240,7 +252,7 @@ function reintentarAcceso() {
 
 /** Prueba sin PayPal: da de alta TU correo de prueba en la plataforma y te manda el correo de bienvenida.
  *  Cambia el correo de abajo por uno tuyo (nunca de un cliente) y dale Ejecutar. */
-const MONTO_PRUEBA = '497.00';   // ← '97.00' para probar el Kit (Nivel 1), '497.00' para el sistema completo (Nivel 2)
+const MONTO_PRUEBA = '497.00';   // ← '97.00' Kit (Nivel 1), '497.00' sistema completo (Nivel 2), '2424.00' Lo hacemos juntos (Nivel 3)
 function pruebaAlta() {
   const correo = 'TU_CORREO_DE_PRUEBA@gmail.com';   // ← pon aquí tu correo de prueba
   const props = PropertiesService.getScriptProperties();
@@ -263,40 +275,42 @@ function pruebaAlta() {
   Logger.log('OK: cuenta ' + (alta.nuevo ? 'nueva' : 'que ya existía') + ' en la plataforma y correo de bienvenida enviado a ' + correo);
 }
 
-// Manda el kit por correo cada vez que la persona deja su correo. Solo evita duplicados seguidos
-// (menos de 5 minutos entre uno y otro, p. ej. doble clic). Devuelve: enviado | reciente | sin_video
+// Manda el acceso gratis (Diagnóstico de Rentabilidad en la plataforma) cada vez que la persona deja su correo.
+// Solo evita duplicados seguidos (menos de 5 minutos, p. ej. doble clic). Devuelve: enviado | reciente | sin_enlace
+const ASUNTO_KIT = 'Regístrate aquí: tu Diagnóstico de Rentabilidad gratis';
 function enviarKit(email) {
   const props = PropertiesService.getScriptProperties();
   const clave = 'kit_' + email;
   const ultimo = Date.parse(props.getProperty(clave) || '') || 0;
   if (Date.now() - ultimo < 5 * 60 * 1000) return 'reciente';
-  if (!KIT.LINK_VIDEO) return 'sin_video';
-  MailApp.sendEmail({ to: email, name: REMITENTE, replyTo: RESPONDER_A, subject: 'Tu kit de diagnóstico · Profit AI System', htmlBody: armarKit(),
-    body: 'Tu kit de diagnóstico. Video: ' + KIT.LINK_VIDEO + ' · Agente: ' + KIT.LINK_AGENTE + ' · Guía: ' + KIT.LINK_GUIA + ' · Plantilla: ' + KIT.LINK_EXCEL + ' · ¿Dudas? WhatsApp: ' + ACCESO.WHATSAPP });
+  const registro = props.getProperty('DIAGNOSTICO_REGISTRO_URL');
+  if (!registro) { Logger.log('FALTA: DIAGNOSTICO_REGISTRO_URL en Propiedades del script. No se mandó el correo a ' + email); return 'sin_enlace'; }
+  MailApp.sendEmail({ to: email, name: REMITENTE, replyTo: RESPONDER_A, subject: ASUNTO_KIT, htmlBody: armarKit(registro),
+    body: 'Regístrate aquí con este mismo correo y entra a tu Diagnóstico de Rentabilidad: ' + registro });
   props.setProperty(clave, new Date().toISOString());
   return 'enviado';
 }
 
-function armarKit() {
+function armarKit(registro) {
   let html = HtmlService.createHtmlOutputFromFile('Kit').getContent();
   Object.keys(KIT).forEach(function (k) { html = html.replace(new RegExp('{{' + k + '}}', 'g'), KIT[k]); });
-  const miniatura = 'https://profitaisystem.gerardovilla.mx/descargas/video-kit-miniatura.jpg';   // imagen con botón de play (los correos no reproducen video adentro)
-  return html.replace(/{{VIDEO_MINIATURA}}/g, miniatura).replace(/{{WHATSAPP}}/g, ACCESO.WHATSAPP);
+  return html.replace(/{{LINK_REGISTRO}}/g, registro || '#');
 }
 
-// Prueba: te manda el correo del kit a ti (no queda marcado como enviado).
+// Prueba: te manda el correo gratis a ti (no queda marcado como enviado).
 function pruebaKit() {
   const yo = Session.getActiveUser().getEmail();
-  MailApp.sendEmail({ to: yo, name: REMITENTE, subject: '[PRUEBA] Tu kit de diagnóstico · Profit AI System', htmlBody: armarKit() });
-  Logger.log('Correo del kit enviado a ' + yo);
+  const registro = PropertiesService.getScriptProperties().getProperty('DIAGNOSTICO_REGISTRO_URL');
+  if (!registro) { Logger.log('FALTA: DIAGNOSTICO_REGISTRO_URL en Propiedades del script.'); return; }
+  MailApp.sendEmail({ to: yo, name: REMITENTE, subject: '[PRUEBA] ' + ASUNTO_KIT, htmlBody: armarKit(registro) });
+  Logger.log('Correo gratis enviado a ' + yo);
 }
 
 function armarCorreo(email, pedido, acceso, prod) {
   acceso = acceso || { enlace: (PropertiesService.getScriptProperties().getProperty('PLATAFORMA_URL') || '#'), modo: 'existente' };   // solo para pruebaCorreo
   prod = prod || PRODUCTOS['497.00'];
   const t = TEXTOS_ACCESO[acceso.modo];
-  const extra = prod.extra ? '<p style="margin:20px 0 0;font-size:14px;line-height:1.6;color:#b3bfd2;"><b style="color:#ff9900;">' + prod.extra + '</b><br>'
-    + '<a href="' + CITA_URL + '" style="color:#ff9900;font-weight:800;">Agendar mi cita</a></p>' : '';
+  const extra = prod.extra ? '<p style="margin:20px 0 0;font-size:14px;line-height:1.6;color:#b3bfd2;"><b style="color:#ff9900;">' + prod.extra + '</b></p>' : '';
   return HtmlService.createHtmlOutputFromFile('Correo').getContent()
     .replace(/{{NIVEL}}/g, prod.nivel.toUpperCase())
     .replace(/{{PRODUCTO}}/g, prod.nombre)
@@ -309,16 +323,16 @@ function armarCorreo(email, pedido, acceso, prod) {
     .replace(/{{ACCESO_TEXTO}}/g, t.texto)
     .replace(/{{ACCESO_BOTON}}/g, t.boton)
     .replace(/{{LINK_CURSO}}/g, acceso.enlace || '#')
-    .replace(/{{ENTRAR_DESPUES}}/g, entrarDespues(acceso))
+    .replace(/{{ENTRAR_DESPUES}}/g, entrarDespues())
     .replace(/{{WHATSAPP}}/g, ACCESO.WHATSAPP);
 }
 
 // Recuadro "Para entrar después": la dirección fija de la plataforma, para que el alumno la guarde.
-function entrarDespues(acceso) {
+function entrarDespues() {
   const url = (PropertiesService.getScriptProperties().getProperty('PLATAFORMA_URL') || '').replace(/\/$/, '');
   if (!url) return '';
   return '<div style="margin-top:18px;padding:14px 16px;background:#0f1b2d;border:1px solid #24375a;border-radius:12px;font-size:14px;line-height:1.6;color:#b3bfd2;">'
-    + '<b style="color:#f2f5fa;">Para entrar después:</b> guarda este enlace. Ahí pones tu correo y tu contraseña y entras directo a tu curso.<br>'
+    + '<b style="color:#f2f5fa;">Para entrar después:</b> guarda este enlace. Ahí pones tu correo y tu contraseña y entras directo a tu plataforma.<br>'
     + '<a href="' + url + '" style="color:#ff9900;font-weight:800;word-break:break-all;">' + url.replace(/^https?:\/\//, '') + '</a></div>';
 }
 
