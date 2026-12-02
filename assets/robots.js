@@ -60,6 +60,22 @@
     });
   }
   var escena = zona;
+  // En celular no caben todos alrededor del formulario: tres se van a jugar con las letras de arriba.
+  // Nuevos Clientes busca con la lupa y Contenido escribe junto al título; el Estratega se sienta en la cápsula de privacidad.
+  if (zona) {
+    var titulo = document.querySelector(".ih h1"), capsula = document.querySelector(".ih .privado");
+    var celular = window.matchMedia("(max-width:767px)");
+    var acomodar = function () {
+      [["clientes", titulo], ["contenido", titulo], ["estratega", capsula]].forEach(function (x) {
+        var el = zona.parentNode.querySelector(".mr-" + x[0]) || (x[1] && x[1].querySelector(".mr-" + x[0]));
+        if (!el) return;
+        var destino = celular.matches && x[1] ? x[1] : zona;
+        if (el.parentNode !== destino) destino.appendChild(el);
+      });
+    };
+    acomodar();
+    if (celular.addEventListener) celular.addEventListener("change", acomodar); else if (celular.addListener) celular.addListener(acomodar);
+  }
 
   // ---- El de Rentabilidad, asomado sobre el formulario ----
   var jefe = document.querySelector("[data-robot-jefe]");

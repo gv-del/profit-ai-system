@@ -489,6 +489,14 @@ body[data-pagina="inicio"] .btn-glow:hover::after{background-position:-50% 0}
 @keyframes mr-tiembla{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @keyframes rb-paso{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @keyframes rb-onda{0%{opacity:0;transform:translateX(-3px)}30%{opacity:1}100%{opacity:0;transform:translateX(5px)}}
+/* Celular: tres juegan con las letras de arriba */
+@media (max-width:767px){
+  .ih h1,.ih .privado{position:relative}
+  .ih h1 .mr{display:block;width:28px;bottom:-4px}
+  .ih h1 .mr-clientes{left:6px}
+  .ih h1 .mr-contenido{right:4px}
+  .ih .privado .mr-estratega{display:block;width:32px;right:18px;bottom:calc(100% - 9px)}
+}
 /* El Estratega: piensa y se le prende el foco */
 .mr-estratega{display:none}
 .mr-estratega .mr-foco{transform-origin:50% 100%;animation:mr-foco 3.4s ease-in-out infinite}
