@@ -43,17 +43,6 @@
   var oai = function () { try { if (!window.oaiq) return false; window.oaiq.apply(window, arguments); return true; } catch (e) { return false; } };
   var oaiYaEnviado = function (email) { return ("|" + ls.get("oai_leads") + "|").indexOf("|" + email + "|") >= 0; };
   var oaiMarcar = function (email) { var l = ls.get("oai_leads"); ls.set("oai_leads", l ? l + "|" + email : email); };
-  // Espera la solicitud a openai.com que trae "lead_created" (la anota el vigía del <head>), iniciada después de "desde".
-  // Ignora cualquier otra solicitud a OpenAI (sdk_init, diagnostic...). listo(e): e = { via, t, estado } o null si no la vio en "limite" ms.
-  var esperarLeadOAI = function (desde, limite, listo) {
-    var hecho = false;
-    var buscar = function () { var l = window.__oaiEnvios || []; for (var i = 0; i < l.length; i++) if (l[i].t >= desde) return l[i]; return null; };
-    var fin = function (e) { if (hecho) return; hecho = true; window.removeEventListener("oai-lead-solicitud", ver); listo(e); };
-    var ver = function () { var e = buscar(); if (e) setTimeout(function () { fin(e); }, 150); };   // un respiro para que la solicitud quede en camino
-    window.addEventListener("oai-lead-solicitud", ver);
-    ver();
-    setTimeout(function () { fin(buscar()); }, limite);
-  };
   // Parámetros de atribución que viajan al siguiente paso (UTM, oppref de ChatGPT, fbclid, gclid).
   var ATRIB = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "oppref", "fbclid", "gclid"];
   var conAtribucion = function (destino) {
@@ -212,46 +201,50 @@
     }
   });
 
-  // ---- Formulario de correo: se guarda en la hoja (obligatorio) ----
+  // ---- Formulario de correo: pasa de inmediato a los niveles ----
+  // Al enviar, el correo se guarda en este navegador como "pendiente" y la persona pasa al instante a sistema.html.
+  // El registro en la hoja (que también manda el correo con su acceso) se hace en la página siguiente, sin hacerla esperar.
   $$("[data-capture]").forEach(function (f) {
-    var aviso = document.createElement("p");
-    aviso.className = "ok"; aviso.hidden = true; aviso.setAttribute("role", "status");
-    f.appendChild(aviso);
     var enviando = false;   // evita dobles envíos (doble clic o Enter repetido)
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (enviando) return;
-      enviando = true;
       var email = f.querySelector("input[type=email]").value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+      enviando = true;
       var btn = f.querySelector("button");
-      var texto = btn.textContent;
-      btn.disabled = true; btn.textContent = "Guardando…";
-      var irAcceso = function (respuesta) {   // respuesta = lo que confirmó la hoja; vacío si no se guardó (modo prueba)
-        if (!leadYaEnviado(email)) { meta("Lead", { content_name: "Kit de diagnóstico" }); marcarLead(email); }
-        ls.set("correo", email); ss.set("visita", "1");
-        var ir = function () { location.href = conAtribucion("sistema.html"); };
-        // lead_created: solo si la hoja confirmó el guardado, el correo no existía y este navegador no lo midió ya.
-        if (!(respuesta && respuesta.ok && respuesta.nuevo !== false && !oaiYaEnviado(email))) { ir(); return; }
-        var desde = Date.now();
-        if (!oai("measure", "lead_created", { type: "customer_action" })) { ir(); return; }   // el píxel falló: no se marca como medido
-        oaiMarcar(email);   // la llamada se ejecutó sin error; la marca evita repetirla en este navegador
-        // No cambiar de página hasta ver salir la solicitud que trae lead_created (máx. 1.5 s; si el píxel está bloqueado no se espera más).
-        esperarLeadOAI(desde, 1500, function () { ir(); });
-      };
-      var error = function () {
-        enviando = false;
-        btn.disabled = false; btn.textContent = texto;
-        aviso.textContent = "No pudimos registrar tu correo. Revisa tu conexión e intenta de nuevo, o escríbenos a " + C.CORREO + ".";
-        aviso.hidden = false;
-      };
-      // La hoja es obligatoria: un intento y un reintento.
-      var registro = hoja("registro", email).catch(function () {
-        return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return hoja("registro", email); });
-      });
-      registro.then(irAcceso).catch(function () {
-        if (C.MODO_PRUEBA) { console.warn("[Profit AI] La hoja no respondió (modo prueba): el correo NO se guardó."); irAcceso(null); }
-        else error();
-      });
+      btn.disabled = true; btn.textContent = "¡Listo! Entrando…";
+      ls.set("correo", email); ls.set("pendiente", email); ss.set("visita", "1");
+      location.href = conAtribucion("sistema.html");
     });
   });
+
+  // ---- Registro pendiente: se manda a la hoja en la página a la que llegó (un intento y un reintento) ----
+  // Con la respuesta de la hoja se miden Meta (Lead) y ChatGPT Ads (lead_created: solo si la hoja confirmó y el correo es nuevo).
+  var pendiente = ls.get("pendiente");
+  if (pendiente) {
+    var avisoReg = null;
+    var registrar = function () {
+      if (avisoReg && avisoReg.parentNode) avisoReg.parentNode.removeChild(avisoReg);
+      avisoReg = null;
+      hoja("registro", pendiente).catch(function () {
+        return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return hoja("registro", pendiente); });
+      }).then(function (respuesta) {
+        if (ls.get("pendiente") === pendiente) ls.set("pendiente", "");
+        var enLista = ("|" + ls.get("leads") + "|").indexOf("|" + pendiente + "|") >= 0;
+        if (!enLista) { meta("Lead", { content_name: "Diagnóstico de Rentabilidad" }); marcarLead(pendiente); }
+        if (respuesta && respuesta.ok && respuesta.nuevo !== false && !oaiYaEnviado(pendiente)) {
+          if (oai("measure", "lead_created", { type: "customer_action" })) oaiMarcar(pendiente);   // si el píxel falló no se marca como medido
+        }
+      }).catch(function () {   // no se guardó: aviso abajo con botón para reintentar (el correo sigue pendiente)
+        avisoReg = document.createElement("div");
+        avisoReg.className = "aviso-registro"; avisoReg.setAttribute("role", "alert");
+        avisoReg.innerHTML = '<span>No pudimos registrar <b></b>. Revisa tu conexión.</span><button type="button" class="btn btn-glow">Reintentar</button>';
+        avisoReg.querySelector("b").textContent = pendiente;
+        avisoReg.querySelector("button").addEventListener("click", registrar);
+        document.body.appendChild(avisoReg);
+      });
+    };
+    registrar();
+  }
 })();
