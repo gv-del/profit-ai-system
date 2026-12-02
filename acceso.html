@@ -2,63 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Esta página (video VSL) ya no se usa: quien llega aquí (p. ej. desde el botón "Ver qué sigue" de correos ya enviados) pasa directo a los niveles. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit AI System · Niveles</title>
+<meta name="robots" content="noindex">
+<!-- La página del video VSL se eliminó. Este archivo solo existe para que los enlaces viejos
+     (p. ej. el botón "Ver qué sigue" de correos ya enviados) lleguen a los niveles y no a un error. -->
 <script>location.replace("sistema.html" + location.search + "#niveles");</script>
 <meta http-equiv="refresh" content="0; url=sistema.html#niveles">
-<title>Tu diagnóstico · Profit AI System</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=20261124a">
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1524049399397099');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1524049399397099&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-<!-- Vigía de envío de ChatGPT Ads: anota solo las solicitudes a openai.com cuyo contenido trae "lead_created" (no manda nada) -->
-<script>!function(w){var R=/^https:\/\/([a-z0-9-]+\.)*openai\.com\//,L="lead_created",E=w.__oaiEnvios=[];function reg(u,b,via){var e=null;try{if(!R.test(String(u&&u.url||u)))return null;var c=function(t){if(e||typeof t!=="string"||t.indexOf(L)<0)return;e={via:via,t:Date.now(),estado:null};E.push(e);try{w.dispatchEvent(new CustomEvent("oai-lead-solicitud",{detail:e}))}catch(x){}};if(typeof b==="string")c(b);else if(b instanceof URLSearchParams)c(b.toString());else if(b&&typeof b.text==="function")b.text().then(c,function(){});}catch(x){}return function(s){if(e){e.estado=s;try{w.dispatchEvent(new CustomEvent("oai-lead-respuesta",{detail:e}))}catch(x){}}}}var f=w.fetch;if(f)w.fetch=function(i,o){var r=reg(i,o&&o.body,"fetch");var p=f.apply(this,arguments);if(r)p.then(function(x){r(x.status||"opaca")},function(){r("error")});return p};var n=w.navigator;if(n&&n.sendBeacon){var sb=n.sendBeacon.bind(n);n.sendBeacon=function(u,d){var r=reg(u,d,"beacon");var ok=sb(u,d);if(r)r(ok?"en cola":"rechazada");return ok}}var X=w.XMLHttpRequest&&w.XMLHttpRequest.prototype;if(X){var op=X.open,se=X.send;X.open=function(m,u){this.__oaiU=u;return op.apply(this,arguments)};X.send=function(b){var r=reg(this.__oaiU,b,"xhr"),x=this;if(r)x.addEventListener("loadend",function(){r(x.status||"error")});return se.apply(this,arguments)}}}(window);</script>
-<!-- ChatGPT Ads (OpenAI) Pixel: debug solo con ?oai_debug=1 en la URL -->
-<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"CTZKDrCM46o4jcM1QPURTB",debug:/[?&]oai_debug=1(&|$)/.test(location.search)});</script>
-<!-- End ChatGPT Ads Pixel -->
 </head>
-<body data-pagina="acceso">
-<div class="wrap"><nav>
-  <a class="brand" href="index.html">Profit AI System<small>by Gerardo Villa</small></a>
-  <a class="btn btn-glow" href="sistema.html#niveles">Ver niveles</a>
-</nav></div>
-<div class="pasos"><div class="wrap"><p><b>Paso 2 de 3</b> · Revisa tu correo</p><ol><li class="ok"><span>Tu correo</span></li><li class="on"><span>Tu kit</span></li><li class=""><span>Tu nivel</span></li></ol></div></div>
-<main>
-<div class="wrap">
-<section style="padding-top:20px">
-  <p class="kit-nota">📩 Tu kit va en camino <span id="correo-destino">a tu correo</span> · Si no lo ves, revisa Spam o Promociones</p>
-  <div class="head" id="vsl" style="margin:10px auto 18px;scroll-margin-top:24px"><h2>De tu diagnóstico a <em>más utilidad en Amazon.</em></h2></div>
-  <div class="video video-grande" data-video="VIDEO_PRIORIDADES_URL" data-evento-video="vio_video" aria-label="Video 3 · De tus prioridades a los cambios en tu cuenta"><div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><span class="vtag">Video 3 · De tus prioridades a los cambios en tu cuenta · por grabar</span></div>
-  <div class="next"><div><b style="font-family:var(--f-display)">Conoce los niveles de Profit AI System</b><p class="muted" style="font-size:14px">Qué hace cada uno y cuánta ayuda quieres para usarlos.</p></div><a class="btn btn-glow" href="sistema.html#niveles">Ver el sistema completo</a></div>
-</section>
-</div>
-
-</main>
-<div class="wrap"><footer>
-  <span>© 2026 Profit AI System · Gerardo Villa</span>
-  <span><a href="#" data-href="CORREO_MAILTO" data-cfg="CORREO"></a> · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span>
-</footer></div>
-<a class="wa" href="#" data-href="WHATSAPP_URL" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp</span>
-</a>
-<script src="assets/config.js?v=20261124a"></script>
-<script src="assets/app.js?v=20261124a"></script>
+<body style="background:#0f1b2d;color:#f2f5fa;font-family:Arial,sans-serif;text-align:center;padding:40px">
+<p><a href="sistema.html#niveles" style="color:#ff9900">Ver los niveles de Profit AI System</a></p>
 </body>
 </html>

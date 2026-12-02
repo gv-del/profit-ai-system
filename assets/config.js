@@ -2,7 +2,7 @@
    PROFIT AI SYSTEM — CONFIGURACIÓN DEL SITIO
    Este es el archivo que se edita para cambiar precios, enlaces,
    videos, WhatsApp y conexiones. Los textos largos están en cada
-   página (index.html, acceso.html, sistema.html).
+   página (index.html, sistema.html, pago.html, gracias.html).
    ================================================================== */
 window.CONFIG = {
   // true mientras se prueba: si la hoja de Google no está conectada, el formulario
