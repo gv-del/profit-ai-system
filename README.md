@@ -52,7 +52,7 @@ El formulario solo deja pasar a la página de acceso cuando la hoja confirma que
 Cuando PayPal confirma el pago del Nivel 1, el Apps Script puede dar de alta al alumno en cursos.gerardovilla.mx
 (curso `profit-ai-system`) y mandarle en el correo de bienvenida su enlace para crear contraseña (vale 7 días).
 Se prende con dos Propiedades del script: `PLATAFORMA_URL` (hoy https://cursos-gv.summaproducts.workers.dev; cuando el DNS pase a Cloudflare, https://cursos.gerardovilla.mx) y `PLATAFORMA_SECRETO`
-(el mismo `ALTA_SECRETO` de la plataforma; está en 1Password, nunca en este archivo). Sin esas dos sigue el enlace de Kajabi.
+(el mismo `ALTA_SECRETO` de la plataforma; está en 1Password, nunca en este archivo). Son obligatorias: sin esas dos no se manda el acceso y llega un aviso [REVISAR] a cursos@.
 Si la plataforma falla, no se manda el correo, llega un aviso [REVISAR] a cursos@ y se reintenta con `reintentarAcceso()`.
 
 ## Antes de salir en vivo
