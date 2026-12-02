@@ -1,75 +1,65 @@
 /* Robots de la portada (index.html).
  * - El de Rentabilidad (rojo) se asoma sobre el formulario: su cabeza llega rodando, sigue con los ojos lo que escribes,
  *   se pone feliz cuando el correo está completo y brinca al enviarlo.
- * - Abajo del formulario, los 6 agentes caen y hacen su trabajo (cada uno con su color y su herramienta).
+ * - Alrededor del formulario, los 6 agentes chiquitos juegan y hacen su trabajo (como en la plataforma de cursos):
+ *   Diseño toma fotos, Contenido escribe, Merca está de cabeza con su megáfono, Nuevos Clientes busca con la lupa,
+ *   Almacén empuja una caja y al Estratega se le prende el foco.
  * Todo es dibujo (SVG) y animación CSS: no carga imágenes ni afecta el registro. Con "reducir movimiento" se quedan quietos.
  */
 (function () {
   "use strict";
   var OJO = "#ff9900", CARA = "#0f1b2d";
 
-  // Robot base. c = color, o = color oscuro, extra = lo que lleva en la mano derecha, pecho = dibujo de su pantalla
-  function robot(c, o, extra, pecho, delante) {
-    return '<svg viewBox="0 0 120 132" aria-hidden="true" focusable="false">'
-      + '<ellipse class="rb-sombra" cx="60" cy="126" rx="30" ry="4.5"/>'
-      + '<g class="rb-todo">'
-      + '<g class="rb-piernas"><rect class="rb-pi" x="44" y="108" width="11" height="14" rx="5" fill="' + o + '"/><rect class="rb-pd" x="65" y="108" width="11" height="14" rx="5" fill="' + o + '"/></g>'
-      + '<g class="rb-bi"><rect x="23" y="78" width="11" height="28" rx="5.5" fill="' + o + '"/></g>'
-      + '<rect x="35" y="74" width="50" height="40" rx="15" fill="' + c + '"/>'
-      + '<rect x="45" y="82" width="30" height="20" rx="6" fill="' + CARA + '"/>' + (pecho || "")
-      + '<g class="rb-cabeza">'
-      + '<rect x="57" y="8" width="6" height="16" rx="3" fill="' + o + '"/><circle class="rb-luz" cx="60" cy="8" r="6" fill="' + OJO + '"/>'
-      + '<rect x="21" y="34" width="10" height="20" rx="5" fill="' + o + '"/><rect x="89" y="34" width="10" height="20" rx="5" fill="' + o + '"/>'
-      + '<rect x="27" y="21" width="66" height="50" rx="19" fill="' + c + '"/>'
-      + '<rect x="35" y="29" width="50" height="34" rx="13" fill="' + CARA + '"/>'
-      + '<g class="rb-ojos"><rect x="46" y="37" width="9" height="13" rx="4.5" fill="' + OJO + '"/><rect x="65" y="37" width="9" height="13" rx="4.5" fill="' + OJO + '"/></g>'
-      + '<path d="M53 55 q7 5 14 0" stroke="' + OJO + '" stroke-width="3" fill="none" stroke-linecap="round"/>'
-      + '</g>'
-      + '<g class="rb-bd"><rect x="86" y="78" width="11" height="28" rx="5.5" fill="' + o + '"/>' + (extra || "") + '</g>'
-      + (delante || "")
-      + '</g></svg>';
+  // Robot chiquito (mismo estilo que la plataforma de cursos): cabeza redonda con visor oscuro, cuerpo cápsula, brazos y piernas delgados.
+  // c = color, o = color oscuro, mano = lo que trae en la mano derecha, fuera = cosas alrededor
+  function mini(c, o, mano, fuera) {
+    return '<svg viewBox="0 0 60 80" aria-hidden="true" focusable="false">'
+      + '<ellipse class="mr-sombra" cx="30" cy="76" rx="12" ry="2.6"/>'
+      + '<g class="mr-todo">'
+      + '<g stroke="' + o + '" stroke-width="4" stroke-linecap="round"><path class="mr-pi" d="M25 58 v12"/><path class="mr-pd" d="M35 58 v12"/></g>'
+      + '<g class="mr-bi"><path d="M20 41 l-7 11" stroke="' + o + '" stroke-width="4" stroke-linecap="round"/></g>'
+      + '<rect x="19" y="35" width="22" height="25" rx="10" fill="' + c + '"/><rect x="24" y="41" width="12" height="11" rx="5" fill="rgba(255,255,255,.32)"/>'
+      + '<g class="mr-cabeza"><rect x="11" y="5" width="38" height="31" rx="15.5" fill="' + c + '"/>'
+      + '<rect x="15" y="11" width="30" height="19" rx="9.5" fill="#111827"/>'
+      + '<g class="mr-ojos" fill="#fff"><ellipse cx="25" cy="19" rx="2.4" ry="3"/><ellipse cx="35" cy="19" rx="2.4" ry="3"/></g>'
+      + '<path d="M26 24.5 q4 3 8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>'
+      + '<g class="mr-bd"><path d="M40 41 l7 11" stroke="' + o + '" stroke-width="4" stroke-linecap="round"/>' + (mano || '') + '</g>'
+      + '</g>' + (fuera || '') + '</svg>';
   }
-  var barras = function (col) { return '<rect x="50" y="93" width="5" height="5" rx="1" fill="' + col + '"/><rect x="57.5" y="89" width="5" height="9" rx="1" fill="' + col + '"/><rect x="65" y="85" width="5" height="13" rx="1" fill="' + col + '"/>'; };
-
-  var AGENTES = [
-    { k: "merca", n: "El de Merca", r: "PPC", c: "#ff9900", o: "#c46f00",
-      extra: '<g class="rb-herr"><path d="M92 88 l20 -10 v22 l-20 -6 z" fill="#f2f5fa"/><rect x="88" y="86" width="7" height="10" rx="2" fill="#b3bfd2"/>'
-        + '<g class="rb-ondas" fill="none" stroke="#ffb347" stroke-width="2.5" stroke-linecap="round"><path class="o1" d="M116 82 q5 7 0 14"/><path class="o2" d="M121 78 q8 11 0 22"/></g></g>',
-      pecho: '<text x="60" y="97" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="#ffb347">AD</text>' },
-    { k: "clientes", n: "El de Nuevos Clientes", r: "Keywords", c: "#22c3d6", o: "#138a98",
-      extra: '<g class="rb-herr"><circle cx="104" cy="74" r="10" fill="rgba(255,255,255,.15)" stroke="#f2f5fa" stroke-width="4"/><rect x="95" y="83" width="5" height="14" rx="2.5" transform="rotate(35 97 90)" fill="#f2f5fa"/></g>'
-        + '<g class="rb-chispa" fill="#ffd166"><path d="M110 52 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>',
-      pecho: '<circle cx="58" cy="91" r="5" fill="none" stroke="#7ee6f2" stroke-width="2"/><path d="M62 95 l5 4" stroke="#7ee6f2" stroke-width="2.5" stroke-linecap="round"/>' },
-    { k: "estratega", n: "El Estratega", r: "Campañas nuevas", c: "#9b7bf5", o: "#6b4fd0",
-      extra: '<g class="rb-herr"><rect x="95" y="70" width="4" height="12" rx="2" fill="#f2f5fa"/></g>',
-      pecho: '<path d="M50 98 l8 -6 5 3 8 -9" stroke="#c9b8ff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M67 86 h4 v4" stroke="#c9b8ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
-      delante: '<g class="rb-foco"><circle cx="100" cy="16" r="9" fill="#ffd166"/><rect x="96" y="24" width="8" height="5" rx="1.5" fill="#b3bfd2"/><g stroke="#ffd166" stroke-width="2" stroke-linecap="round"><path d="M100 2 v-0"/><path d="M86 10 l-3 -2"/><path d="M114 10 l3 -2"/></g></g>' },
-    { k: "contenido", n: "El de Contenido", r: "Listings", c: "#4f9cf7", o: "#2a6fd0",
-      extra: '<g class="rb-herr"><rect x="94" y="62" width="5" height="22" rx="2" transform="rotate(25 96 73)" fill="#ffd166"/><path d="M99 82 l-3 6 6 -3z" fill="#f2f5fa"/></g>',
-      pecho: '<g stroke="#a9cdfb" stroke-width="2" stroke-linecap="round"><path d="M50 88 h20"/><path d="M50 93 h14"/><path d="M50 98 h17"/></g>',
-      delante: '<g class="rb-hoja"><rect x="86" y="100" width="30" height="24" rx="3" fill="#f2f5fa"/><g stroke="#4f9cf7" stroke-width="2.5" stroke-linecap="round"><path class="l1" d="M91 107 h20"/><path class="l2" d="M91 113 h16"/><path class="l3" d="M91 119 h18"/></g></g>' },
-    { k: "diseno", n: "La de Diseño", r: "Imágenes y A+", c: "#f06bb0", o: "#c2448a",
-      extra: '',
-      pecho: '<rect x="51" y="86" width="18" height="12" rx="2" fill="none" stroke="#f9b6d8" stroke-width="2"/><path d="M53 96 l5 -5 4 3 5 -4" stroke="#f9b6d8" stroke-width="2" fill="none" stroke-linejoin="round"/>',
-      delante: '<g class="rb-camara"><rect x="38" y="40" width="44" height="28" rx="6" fill="#2b3a55" stroke="#f2f5fa" stroke-width="2"/><rect x="44" y="35" width="12" height="7" rx="2" fill="#2b3a55" stroke="#f2f5fa" stroke-width="2"/>'
-        + '<circle cx="60" cy="54" r="9" fill="#0f1b2d" stroke="#f2f5fa" stroke-width="2.5"/><circle cx="60" cy="54" r="4" fill="#f06bb0"/><circle class="rb-flash" cx="74" cy="44" r="3.5" fill="#fff"/></g>'
-        + '<g class="rb-destello"><circle cx="74" cy="44" r="22" fill="rgba(255,255,255,.9)"/></g>'
-        + '<g class="rb-foto"><rect x="88" y="58" width="22" height="26" rx="2" fill="#f2f5fa"/><rect x="91" y="61" width="16" height="15" fill="#f06bb0"/><circle cx="99" cy="67" r="3" fill="#ffd166"/></g>' },
-    { k: "almacen", n: "El del Almacén", r: "Inventario", c: "#2fc98a", o: "#1b9566",
-      extra: '',
-      pecho: '<rect x="53" y="86" width="14" height="12" rx="1.5" fill="none" stroke="#9eeccb" stroke-width="2"/><path d="M53 90 h14 M60 86 v4" stroke="#9eeccb" stroke-width="2"/>',
-      delante: '<g class="rb-caja"><rect x="36" y="80" width="48" height="34" rx="3" fill="#c98b4a" stroke="#8a5a2b" stroke-width="2"/><path d="M36 92 h48" stroke="#8a5a2b" stroke-width="2"/><rect x="54" y="80" width="12" height="12" fill="#e6b77e"/><text x="60" y="108" text-anchor="middle" font-family="Arial" font-weight="800" font-size="10" fill="#8a5a2b">FBA</text></g>' }
+  var MINIS = [
+    { k: "diseno", c: "#f06bb0", o: "#c2448a", t: "La de Diseño",   // toma fotos
+      mano: '<g class="mr-camara"><rect x="43" y="44" width="14" height="10" rx="2" fill="#2b3a55" stroke="#f2f5fa" stroke-width="1.2"/><circle cx="50" cy="49" r="3" fill="#f06bb0" stroke="#f2f5fa" stroke-width="1"/></g>',
+      fuera: '<circle class="mr-flash" cx="54" cy="46" r="9" fill="#fff"/>' },
+    { k: "contenido", c: "#8b6cf0", o: "#5f45c4", t: "El de Contenido",   // escribe
+      mano: '<g><rect x="45" y="40" width="3" height="14" rx="1.5" transform="rotate(25 46 47)" fill="#ffd166"/></g>',
+      fuera: '<g class="mr-hoja"><rect x="40" y="58" width="18" height="14" rx="2" fill="#f2f5fa"/><g stroke="#8b6cf0" stroke-width="1.6" stroke-linecap="round"><path class="l1" d="M43 62 h12"/><path class="l2" d="M43 66 h9"/></g></g>' },
+    { k: "merca", c: "#ff9900", o: "#c46f00", t: "El de Merca",   // de cabeza, con megáfono
+      mano: '<g><path d="M45 50 l10 -5 v12 l-10 -3z" fill="#f2f5fa"/></g>',
+      fuera: '<g class="mr-ondas" fill="none" stroke="#ffb347" stroke-width="1.8" stroke-linecap="round"><path class="o1" d="M58 46 q3 4 0 8"/></g>' },
+    { k: "clientes", c: "#22c3d6", o: "#138a98", t: "El de Nuevos Clientes",   // busca con la lupa
+      mano: '<g class="mr-lupa"><circle cx="51" cy="50" r="5" fill="rgba(255,255,255,.18)" stroke="#f2f5fa" stroke-width="2"/><path d="M47 54 l-3 4" stroke="#f2f5fa" stroke-width="2.4" stroke-linecap="round"/></g>' },
+    { k: "almacen", c: "#f5c242", o: "#c9951c", t: "El del Almacén",   // empuja una caja
+      mano: '',
+      fuera: '' },
+    { k: "estratega", c: "#3b82f6", o: "#2563c9", t: "El Estratega",   // se le prende el foco
+      mano: '',
+      fuera: '<g class="mr-foco"><circle cx="48" cy="6" r="5" fill="#ffd166"/><rect x="45.5" y="10" width="5" height="3" rx="1" fill="#b3bfd2"/></g>' }
   ];
-
-  // ---- Los 6 agentes abajo del formulario ----
-  var escena = document.querySelector("[data-robots-escena]");
-  if (escena) {
-    escena.innerHTML = AGENTES.map(function (a, i) {
-      return '<figure class="rb-agente rb-' + a.k + '" style="--d:' + (0.35 + i * 0.16).toFixed(2) + 's">'
-        + '<div class="rb-caer">' + robot(a.c, a.o, a.extra, a.pecho, a.delante) + '</div>'
-        + '<figcaption><b style="color:' + a.c + '">' + a.n + '</b><span>' + a.r + '</span></figcaption></figure>';
-    }).join("");
+  var CAJA = '<svg class="mr-caja" viewBox="0 0 40 36" aria-hidden="true" focusable="false"><rect x="1" y="3" width="38" height="32" rx="4" fill="#d9b48a"/><rect x="1" y="3" width="38" height="32" rx="4" fill="none" stroke="#b88a5a" stroke-width="1.5"/><rect x="16" y="3" width="8" height="32" fill="#efd6b4"/></svg>';
+  var caja = document.querySelector("[data-robot-jefe]");
+  var zona = caja && caja.parentNode;   // .ih-form-box
+  if (zona) {
+    MINIS.forEach(function (m, i) {
+      var el = document.createElement("div");
+      el.className = "mr mr-" + m.k;
+      el.setAttribute("aria-hidden", "true");
+      el.style.setProperty("--d", (1.6 + i * 0.25).toFixed(2) + "s");
+      var robotHtml = '<div class="mr-in">' + mini(m.c, m.o, m.mano, m.fuera) + '</div>';
+      el.innerHTML = m.k === "almacen" ? '<div class="mr-empuja">' + robotHtml + CAJA + '</div>' : robotHtml;
+      zona.appendChild(el);
+    });
   }
+  var escena = zona;
 
   // ---- El de Rentabilidad, asomado sobre el formulario ----
   var jefe = document.querySelector("[data-robot-jefe]");
