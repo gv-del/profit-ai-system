@@ -35,7 +35,6 @@ const COLUMNAS = {
 // ---- Correo de bienvenida después del pago ----
 // Enlaces que van en los botones del correo.
 const ACCESO = {
-  LINK_CURSO: 'https://expertoventasonline.mykajabi.com/offers/nziA6H2H',   // registro al curso en Kajabi: agentes, videos y guía
   WHATSAPP: 'https://wa.me/522223288421',   // dudas por WhatsApp
 };
 // ---- Correo con el kit de diagnóstico ----
@@ -64,11 +63,10 @@ const CITA_URL = 'https://calendly.com/cursos-summaproducts/profit-ai-system';
 function productoDe(monto) { return monto && monto.currency_code === MONEDA ? PRODUCTOS[monto.value] || null : null; }
 // ---- Plataforma de cursos (cursos.gerardovilla.mx) ----
 // Con PLATAFORMA_URL y PLATAFORMA_SECRETO en Propiedades del script, el pago da de alta al alumno en la
-// plataforma y el correo lleva su enlace para crear contraseña. Sin esas dos propiedades sigue el enlace
-// de Kajabi (ACCESO.LINK_CURSO), como antes. El secreto es el mismo ALTA_SECRETO de la plataforma.
+// plataforma y el correo lleva su enlace para crear contraseña. Son obligatorias: sin ellas no se manda el correo
+// y llega un aviso [REVISAR] a cursos@. El secreto es el mismo ALTA_SECRETO de la plataforma.
 // Textos del bloque "Tu acceso" del correo, según de dónde sale el enlace.
 const TEXTOS_ACCESO = {
-  kajabi: { titulo: 'Crea tu acceso al curso', texto: 'Regístrate con este mismo correo.', boton: 'Entrar a mi curso' },
   nuevo: { titulo: 'Crea tu contraseña y entra', texto: 'Con este botón creas tu contraseña y entras a tu curso. El enlace vale 7 días y se usa una sola vez; si vence, en la página de entrada elige «Olvidé mi contraseña».', boton: 'Crear mi contraseña' },
   registro: { titulo: 'Crea tu cuenta y entra a tu Kit', texto: 'Regístrate con este mismo correo.', boton: 'Crear mi cuenta' },
   existente: { titulo: 'Ya está en tu cuenta', texto: 'Entra con tu correo y la contraseña que ya tienes.', boton: 'Entrar a mi curso' },
@@ -149,13 +147,12 @@ function doPost(e) {
 }
 
 // Confirma el pedido con PayPal y manda el correo una sola vez por pedido.
-// Devuelve: enviado | ya_enviado | sin_llaves | sin_enlaces | no_cobrado | error_paypal | error_plataforma
+// Devuelve: enviado | ya_enviado | sin_llaves | sin_enlaces | sin_plataforma | no_cobrado | error_paypal | error_plataforma
 function enviarAcceso(email, pedido) {
   const props = PropertiesService.getScriptProperties();
   const clave = 'acceso_' + pedido;
   if (props.getProperty(clave)) return 'ya_enviado';
   if (!props.getProperty('PAYPAL_CLIENT_ID') || !props.getProperty('PAYPAL_SECRET')) return 'sin_llaves';
-  if (!ACCESO.LINK_CURSO) return 'sin_enlaces';
 
   const orden = ordenPayPal(pedido, props);
   if (!orden) return 'error_paypal';
@@ -166,7 +163,7 @@ function enviarAcceso(email, pedido) {
   const cobrado = orden.status === 'COMPLETED' && cobro.status === 'COMPLETED' && !!prod;
   if (!cobrado) return 'no_cobrado';
 
-  let acceso = { enlace: ACCESO.LINK_CURSO, modo: 'kajabi' };
+  let acceso;
   if (prod.registro) {               // Kit: enlace de registro a su curso
     const enlace = props.getProperty(prod.registro);
     if (!enlace) { avisarFallo(email, pedido, props); return 'sin_enlaces'; }
@@ -178,6 +175,9 @@ function enviarAcceso(email, pedido) {
       return 'error_plataforma';
     }
     acceso = { enlace: alta.enlace, modo: alta.nuevo ? 'nuevo' : 'existente' };
+  } else {                           // sin la plataforma configurada no hay acceso que mandar
+    avisarFallo(email, pedido, props);
+    return 'sin_plataforma';
   }
 
   const html = armarCorreo(email, pedido, acceso, prod);
@@ -292,7 +292,7 @@ function pruebaKit() {
 }
 
 function armarCorreo(email, pedido, acceso, prod) {
-  acceso = acceso || { enlace: ACCESO.LINK_CURSO, modo: 'kajabi' };
+  acceso = acceso || { enlace: (PropertiesService.getScriptProperties().getProperty('PLATAFORMA_URL') || '#'), modo: 'existente' };   // solo para pruebaCorreo
   prod = prod || PRODUCTOS['497.00'];
   const t = TEXTOS_ACCESO[acceso.modo];
   const extra = prod.extra ? '<p style="margin:20px 0 0;font-size:14px;line-height:1.6;color:#b3bfd2;"><b style="color:#ff9900;">' + prod.extra + '</b><br>'
@@ -316,7 +316,7 @@ function armarCorreo(email, pedido, acceso, prod) {
 // Recuadro "Para entrar después": la dirección fija de la plataforma, para que el alumno la guarde.
 function entrarDespues(acceso) {
   const url = (PropertiesService.getScriptProperties().getProperty('PLATAFORMA_URL') || '').replace(/\/$/, '');
-  if (acceso.modo === 'kajabi' || !url) return '';
+  if (!url) return '';
   return '<div style="margin-top:18px;padding:14px 16px;background:#0f1b2d;border:1px solid #24375a;border-radius:12px;font-size:14px;line-height:1.6;color:#b3bfd2;">'
     + '<b style="color:#f2f5fa;">Para entrar después:</b> guarda este enlace. Ahí pones tu correo y tu contraseña y entras directo a tu curso.<br>'
     + '<a href="' + url + '" style="color:#ff9900;font-weight:800;word-break:break-all;">' + url.replace(/^https?:\/\//, '') + '</a></div>';
