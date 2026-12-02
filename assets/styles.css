@@ -408,3 +408,118 @@ body[data-pagina="inicio"] .btn-glow:hover::after{background-position:-50% 0}
 
 /* Video del Nivel 1 dentro de su tarjeta */
 .pack .video-n1{border-radius:14px;overflow:hidden;padding:0}
+
+/* ==== Robots de la portada (assets/robots.js) ==== */
+/* El de Rentabilidad se asoma sobre el formulario */
+.ih-form-box{position:relative;width:100%;max-width:640px;margin-top:84px}
+.ih-form-box .ih-form{margin:0}
+.rj{position:absolute;right:18px;bottom:calc(100% - 8px);width:110px;z-index:2;pointer-events:none}
+.ih-form-box .ih-form{position:relative;z-index:1}
+.rj-rueda{animation:rj-rodar 1.5s cubic-bezier(.2,.8,.3,1) .2s both;transform-origin:50% 60%}
+.rj-rueda svg,.rj-manos{display:block;width:100%;height:auto;overflow:visible}
+.rj-manos{position:relative;z-index:3;margin-top:-24px;transform:translateY(-2px);animation:rj-manos .4s cubic-bezier(.3,1.6,.5,1) 1.55s both}
+.rj{transform:translateY(0)}
+.rj-ojos{transform:translate(calc(var(--mx,0) * 6px),0);transition:transform .18s ease-out}
+.rj-atento .rj-ojos{transform:translate(calc(var(--mx,0) * 6px),3px)}
+.rj-normal{transform-box:fill-box;transform-origin:center;animation:rb-parpadeo 4.2s 2s infinite}
+.rj-feliz,.rj-signo{opacity:0;transition:opacity .2s}
+.rj-contento .rj-normal{opacity:0}
+.rj-contento .rj-feliz,.rj-contento .rj-signo{opacity:1}
+.rj-contento .rj-boca{opacity:0}
+.rj .rb-luz{animation:rb-luz 2.4s ease-in-out infinite}
+.rj-atento .rb-luz{animation-duration:.6s}
+.rj-cabeza{transform-box:fill-box;transform-origin:50% 100%;animation:rj-asoma 5s ease-in-out 2.2s infinite}
+.rj-salta{animation:rj-salta .7s cubic-bezier(.3,1.5,.5,1)}
+.rj-globo{position:absolute;right:100%;top:6px;margin-right:6px;white-space:nowrap;background:#f2f5fa;color:#0f1b2d;font:700 13px var(--f-body);padding:7px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:rj-globo .45s cubic-bezier(.3,1.6,.5,1) 1.9s both}
+@media (max-width:767px){.rj-globo{white-space:normal;width:max-content;max-width:150px;font-size:12.5px;line-height:1.25;top:10px}}
+.rj-globo.rj-pop{animation:rj-globo .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rj-rodar{0%{transform:translateX(-420px) rotate(-760deg);opacity:0}12%{opacity:1}78%{transform:translateX(6px) rotate(8deg)}90%{transform:translateX(-2px) rotate(-3deg)}100%{transform:none}}
+@keyframes rj-manos{from{transform:translateY(14px) scaleY(.2);opacity:0}to{transform:translateY(-2px);opacity:1}}
+@keyframes rj-asoma{0%,70%,100%{transform:none}78%{transform:rotate(-7deg)}86%{transform:rotate(6deg)}}
+@keyframes rj-salta{0%,100%{transform:none}40%{transform:translateY(-26px)}70%{transform:translateY(3px)}}
+@keyframes rj-globo{from{transform:scale(.4) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* Los 6 agentes chiquitos jugando alrededor del formulario (como en la plataforma de cursos) */
+.ih-form-box{margin-bottom:62px}
+.mr{position:absolute;width:40px;z-index:2;pointer-events:none;animation:mr-aparece .6s cubic-bezier(.3,1.6,.5,1) var(--d,1.6s) both}
+.mr svg{display:block;width:100%;height:auto;overflow:visible}
+.mr-sombra{fill:rgba(120,170,255,.22)}
+.mr g{transform-box:fill-box}
+.mr-ojos{transform-origin:center;animation:rb-parpadeo 4.8s calc(var(--d,0s) + .8s) infinite}
+.mr-in{animation:mr-flota 3.2s ease-in-out infinite}
+@keyframes mr-aparece{from{opacity:0;transform:scale(.3) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mr-flota{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+/* La de Diseño: parada sobre la casilla, le toma fotos al rojo */
+.mr-diseno{left:6px;bottom:calc(100% - 3px)}
+.mr-diseno .mr-in{animation:none}
+.mr-diseno .mr-flash{opacity:0;transform-origin:center;animation:mr-flash 3s ease-out 2.5s infinite}
+.mr-diseno .mr-bd{transform-origin:10% 10%;animation:mr-dispara 3s ease-in-out 2.5s infinite}
+@keyframes mr-flash{0%,40%{opacity:0;transform:scale(.3)}46%{opacity:.95;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes mr-dispara{0%,30%,60%,100%{transform:none}40%{transform:rotate(-12deg)}}
+/* El de Contenido: sentado sobre el botón, escribiendo */
+.mr-contenido{display:none}
+.mr-contenido .mr-in{animation:none}
+.mr-contenido .mr-bd{transform-origin:10% 10%;animation:mr-escribe .45s ease-in-out infinite alternate}
+.mr-contenido .mr-hoja path{stroke-dasharray:12;stroke-dashoffset:12;animation:mr-linea 2.6s linear infinite}
+.mr-contenido .mr-hoja .l2{animation-delay:.7s}
+@keyframes mr-escribe{from{transform:rotate(8deg)}to{transform:rotate(-12deg)}}
+@keyframes mr-linea{0%{stroke-dashoffset:12}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* El de Merca: colgado de cabeza del botón, gritando con su megáfono */
+.mr-merca{right:10px;top:calc(100% - 4px)}
+.mr-merca .mr-in{transform:rotate(180deg);animation:none}
+.mr-merca svg{transform-origin:50% 96%;animation:mr-columpio 2.4s ease-in-out infinite}
+.mr-merca .mr-ondas path{opacity:0;animation:rb-onda 1s ease-out infinite}
+@keyframes mr-columpio{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+/* El de Nuevos Clientes: se asoma por un lado con la lupa */
+.mr-clientes{display:none}
+.mr-clientes .mr-lupa{transform-origin:0 100%;animation:mr-busca 2.4s ease-in-out infinite}
+.mr-clientes .mr-cabeza{transform-origin:50% 100%;animation:mr-mira 2.4s ease-in-out infinite}
+@keyframes mr-busca{0%,100%{transform:translate(-2px,3px) rotate(-12deg)}50%{transform:translate(2px,-4px) rotate(10deg)}}
+@keyframes mr-mira{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+/* El del Almacén: empuja una caja debajo del formulario, va y viene */
+.mr.mr-almacen{left:4px;top:calc(100% + 10px);width:auto}
+.mr-almacen .mr-empuja{display:flex;align-items:flex-end;animation:mr-empuja 9s ease-in-out infinite}
+.mr-almacen .mr-in{width:38px;animation:none}
+.mr-almacen .mr-caja{width:34px;height:auto;margin-left:-6px;margin-bottom:4px;animation:mr-tiembla .3s ease-in-out infinite alternate}
+.mr-almacen .mr-todo{transform-origin:50% 100%;transform:rotate(12deg)}
+.mr-almacen .mr-pi{animation:rb-paso .3s ease-in-out infinite alternate}
+.mr-almacen .mr-pd{animation:rb-paso .3s ease-in-out .15s infinite alternate}
+.mr-almacen .mr-bi,.mr-almacen .mr-bd{transform-origin:0 0;transform:rotate(-55deg)}
+@keyframes mr-empuja{0%{transform:translateX(0)}45%,50%{transform:translateX(var(--viaje,150px))}50.01%,95%{transform:translateX(var(--viaje,150px)) scaleX(-1)}95.01%,100%{transform:translateX(0)}}
+@keyframes mr-tiembla{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes rb-paso{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes rb-onda{0%{opacity:0;transform:translateX(-3px)}30%{opacity:1}100%{opacity:0;transform:translateX(5px)}}
+/* Celular: tres juegan con las letras de arriba */
+@media (max-width:767px){
+  .ih h1,.ih .privado{position:relative}
+  .ih h1 .mr{display:block;width:28px;bottom:-4px}
+  .ih h1 .mr-clientes{left:6px}
+  .ih h1 .mr-contenido{right:4px}
+  .ih .privado .mr-estratega{display:block;width:32px;right:18px;bottom:calc(100% - 9px)}
+}
+/* El Estratega: piensa y se le prende el foco */
+.mr-estratega{display:none}
+.mr-estratega .mr-foco{transform-origin:50% 100%;animation:mr-foco 3.4s ease-in-out infinite}
+.mr-estratega .mr-cabeza{transform-origin:50% 100%;animation:mr-piensa 3.4s ease-in-out infinite}
+@keyframes mr-foco{0%,35%{transform:scale(0);opacity:0}45%{transform:scale(1.3);opacity:1}55%,85%{transform:scale(1);opacity:1}95%,100%{transform:scale(0);opacity:0}}
+@keyframes mr-piensa{0%,30%{transform:rotate(-8deg)}45%,85%{transform:rotate(5deg)}100%{transform:rotate(-8deg)}}
+/* No se mueven cuando no se ven ni con "reducir movimiento" */
+.rb-pausa *,.rb-pausa{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .mr,.mr *,.rj,.rj *{animation:none!important;transition:none!important}
+  .mr-contenido .mr-hoja path{stroke-dashoffset:0}
+  .mr-diseno .mr-flash{opacity:0}
+  .mr-merca .mr-in{transform:rotate(180deg)}
+}
+@media (min-width:768px){
+  .ih-form-box{margin-top:86px}
+  .rj{width:122px;right:auto;left:calc(100% - 380px);bottom:calc(100% - 8px)}
+  .ih-form-box{margin-bottom:70px}
+  .mr{width:44px}
+  .mr-contenido{display:block;right:150px;bottom:calc(100% - 3px)}
+  .mr-clientes{display:block;left:100%;top:2px;margin-left:6px}
+  .mr-estratega{display:block;right:70px;top:calc(100% + 8px)}
+  .mr-merca{right:-8px}
+  .mr-diseno{left:auto;right:58px}
+  .mr-almacen{--viaje:230px}
+}
