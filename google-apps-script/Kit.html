@@ -1,15 +1,16 @@
 <!doctype html>
-<!-- Kit.html · correo con el kit de diagnóstico. Lo manda el Apps Script (Registro.gs) la primera vez que alguien deja su correo.
-     Los textos entre {{ }} se llenan solos al enviarlo. Estilos en línea para que se vea igual en Gmail, Outlook y el celular. -->
+<!-- Kit.html · correo que llega al dejar el correo en la página. Le da acceso gratis a la plataforma de cursos,
+     donde está su Diagnóstico de Rentabilidad (las demás skills se ven bloqueadas hasta que compre un nivel).
+     Los textos entre llaves dobles se llenan solos al enviarlo (Registro.gs, armarKit). Estilos en línea para Gmail, Outlook y celular. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Tu kit de diagnóstico · Profit AI System</title>
+<title>Tu Diagnóstico de Rentabilidad · Profit AI System</title>
 </head>
 <body style="margin:0;padding:0;background:#0f1b2d;">
-<div style="display:none;max-height:0;overflow:hidden;">El agente, el video de cómo usarlo, la guía de reportes y la plantilla de costos.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Tu Diagnóstico de Rentabilidad ya está en tu plataforma. Crea tu cuenta y entra.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0f1b2d" style="background:#0f1b2d;">
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;font-family:'Manrope',Arial,Helvetica,sans-serif;color:#f2f5fa;">
@@ -22,52 +23,27 @@
 
   <!-- Bienvenida -->
   <tr><td style="padding:32px 4px 8px;">
-    <div style="font:600 12px 'Courier New',monospace;letter-spacing:3px;color:#ff9900;">TU KIT DE DIAGNÓSTICO</div>
+    <div style="font:600 12px 'Courier New',monospace;letter-spacing:3px;color:#ff9900;">TU DIAGNÓSTICO DE RENTABILIDAD</div>
     <h1 style="margin:12px 0 0;font:800 30px/1.15 Arial,Helvetica,sans-serif;color:#f2f5fa;">Descubre cuánto te deja <span style="color:#ff9900;">cada producto.</span></h1>
-    <p style="margin:16px 0 0;font-size:16px;line-height:1.6;color:#b3bfd2;">Aquí está todo para correr tu Diagnóstico de Rentabilidad. Guarda este correo para tenerlo a la mano.</p>
+    <p style="margin:16px 0 0;font-size:16px;line-height:1.6;color:#b3bfd2;">Tu Diagnóstico de Rentabilidad ya está listo en tu plataforma. Crea tu cuenta y entra.</p>
   </td></tr>
 
-  <!-- 1 · Video -->
+  <!-- Acceso -->
   <tr><td style="padding:20px 0 0;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1a2a44" style="background:#1a2a44;border:2px solid #ff9900;border-radius:16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#152338" style="background:#152338;border:2px solid #ff9900;border-radius:16px;">
     <tr><td style="padding:24px;">
-      <div style="font:600 12px 'Courier New',monospace;letter-spacing:2px;color:#ff9900;">EMPIEZA AQUÍ</div>
-      <div style="font:800 20px Arial,Helvetica,sans-serif;color:#f2f5fa;margin-top:6px;">Mira el video de cómo usarlo</div>
-      <p style="margin:8px 0 16px;font-size:14px;line-height:1.6;color:#b3bfd2;">Gerardo te explica paso a paso cómo instalar el agente y correr tu diagnóstico.</p>
-      <a href="{{LINK_VIDEO}}" style="display:block;text-decoration:none;"><img src="{{VIDEO_MINIATURA}}" width="100%" alt="▶ Ver el video de cómo usarlo" style="display:block;width:100%;max-width:552px;height:auto;border-radius:12px;border:0;"></a>
-      <a href="{{LINK_VIDEO}}" style="display:inline-block;margin-top:16px;background:#ff9900;color:#0f1b2d;font:800 16px Arial,Helvetica,sans-serif;text-decoration:none;padding:14px 28px;border-radius:999px;">▶ Ver el video</a>
+      <div style="font:600 12px 'Courier New',monospace;letter-spacing:2px;color:#ff9900;">TU ACCESO</div>
+      <div style="font:800 20px Arial,Helvetica,sans-serif;color:#f2f5fa;margin-top:6px;">Crea tu cuenta y entra a tu plataforma</div>
+      <p style="margin:8px 0 16px;font-size:14px;line-height:1.6;color:#b3bfd2;">Regístrate con este mismo correo. Adentro está tu Diagnóstico de Rentabilidad, listo para usarse.</p>
+      <a href="{{LINK_REGISTRO}}" style="display:inline-block;background:#ff9900;color:#0f1b2d;font:800 16px Arial,Helvetica,sans-serif;text-decoration:none;padding:14px 28px;border-radius:999px;">Crear mi cuenta</a>
+      {{ENTRAR_DESPUES}}
     </td></tr></table>
   </td></tr>
 
-  <!-- 2 · Archivos -->
-  <tr><td style="padding:16px 0 0;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#152338" style="background:#152338;border:1px solid #24375a;border-radius:16px;">
-    <tr><td style="padding:24px;">
-      <div style="font:600 12px 'Courier New',monospace;letter-spacing:2px;color:#ff9900;">TUS ARCHIVOS</div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;">
-        <tr><td style="padding:12px 0;border-top:1px solid #24375a;">
-          <div style="font:800 16px Arial,Helvetica,sans-serif;color:#f2f5fa;">El agente de Diagnóstico de Rentabilidad</div>
-          <div style="font-size:13px;line-height:1.5;color:#b3bfd2;margin:4px 0 10px;">Se instala en tu cuenta de Claude.</div>
-          <a href="{{LINK_AGENTE}}" style="font:800 14px Arial,Helvetica,sans-serif;color:#ff9900;">⬇ Descargar el agente</a>
-        </td></tr>
-        <tr><td style="padding:12px 0;border-top:1px solid #24375a;">
-          <div style="font:800 16px Arial,Helvetica,sans-serif;color:#f2f5fa;">Guía de reportes (PDF)</div>
-          <div style="font-size:13px;line-height:1.5;color:#b3bfd2;margin:4px 0 10px;">Qué reportes bajar de Seller Central y cómo, con capturas.</div>
-          <a href="{{LINK_GUIA}}" style="font:800 14px Arial,Helvetica,sans-serif;color:#ff9900;">⬇ Descargar la guía</a>
-        </td></tr>
-        <tr><td style="padding:12px 0;border-top:1px solid #24375a;border-bottom:1px solid #24375a;">
-          <div style="font:800 16px Arial,Helvetica,sans-serif;color:#f2f5fa;">Plantilla de costos (Excel)</div>
-          <div style="font-size:13px;line-height:1.5;color:#b3bfd2;margin:4px 0 10px;">Llena tus costos por producto para que el diagnóstico sea exacto.</div>
-          <a href="{{LINK_EXCEL}}" style="font:800 14px Arial,Helvetica,sans-serif;color:#ff9900;">⬇ Descargar la plantilla</a>
-        </td></tr>
-      </table>
-    </td></tr></table>
-  </td></tr>
-
-  <!-- 3 · Siguiente paso -->
+  <!-- Siguiente paso -->
   <tr><td style="padding:24px 4px 0;">
-    <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#b3bfd2;"><b style="color:#f2f5fa;">¿Y cuando tengas tus resultados?</b> Mira cómo pasar de tu diagnóstico a más utilidad en Amazon.</p>
-    <a href="{{LINK_SIGUIENTE}}" style="display:inline-block;background:transparent;color:#f2f5fa;font:800 15px Arial,Helvetica,sans-serif;text-decoration:none;padding:12px 24px;border-radius:999px;border:1px solid #ff9900;">Ver qué sigue</a>
+    <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#b3bfd2;"><b style="color:#f2f5fa;">¿Quieres el resto de tus agentes?</b> En tu plataforma los ves; se activan con tu nivel.</p>
+    <a href="{{LINK_SIGUIENTE}}" style="display:inline-block;background:transparent;color:#f2f5fa;font:800 15px Arial,Helvetica,sans-serif;text-decoration:none;padding:12px 24px;border-radius:999px;border:1px solid #ff9900;">Ver los niveles</a>
   </td></tr>
 
   <!-- Ayuda -->
