@@ -236,7 +236,7 @@
         oaiMarcar(email);   // la llamada se ejecutó sin error; la marca evita repetirla en este navegador
         // No cambiar de página hasta ver salir la solicitud que trae lead_created (máx. 4 s).
         esperarLeadOAI(desde, 4000, function () { ir(); });
-      };   // mientras no esté el video VSL va directo a los niveles; con el video, regresar a "acceso.html"
+      };
       var error = function () {
         enviando = false;
         btn.disabled = false; btn.textContent = texto;
