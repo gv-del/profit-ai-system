@@ -60,7 +60,7 @@ const PRODUCTOS = {
   // Nivel 3: pago directo. Mismo curso que el Nivel 2; además llega un aviso [NIVEL 3] a cursos@ para arrancar la implementación.
   '2424.00': { nivel: 'Nivel 3', nombre: 'Profit AI System · Lo hacemos juntos', precio: 'US$2,424', curso: 'profit-ai-system', avisar: true,
     agentes: 'Diagnóstico de Rentabilidad · El de Merca · El de Nuevos Clientes · El Estratega · El de Contenido · La de Diseño · El del Almacén',
-    extra: 'En menos de 24 horas hábiles te escribimos por WhatsApp para arrancar tu implementación.' },
+    extra: 'En menos de 24 horas hábiles nos ponemos en contacto contigo para arrancar tu implementación y tu Cerebro.' },
 };
 function productoDe(monto) { return monto && monto.currency_code === MONEDA ? PRODUCTOS[monto.value] || null : null; }
 // ---- Plataforma de cursos (cursos.gerardovilla.mx) ----
@@ -188,10 +188,15 @@ function enviarAcceso(email, pedido) {
   MailApp.sendEmail({ to: para, name: REMITENTE, replyTo: RESPONDER_A, subject: 'Tu acceso a ' + prod.nombre + ' · ' + prod.nivel, htmlBody: html,
     body: 'Tu acceso a ' + prod.nombre + '. ' + TEXTOS_ACCESO[acceso.modo].titulo + ' (' + prod.agentes + '): ' + acceso.enlace + ' · ¿Dudas? WhatsApp: ' + ACCESO.WHATSAPP });
   props.setProperty(clave, new Date().toISOString());
-  if (prod.avisar) {                 // Nivel 3: aviso al equipo para arrancar la implementación
-    MailApp.sendEmail({ to: RESPONDER_A, name: REMITENTE, subject: '[NIVEL 3] Pago recibido · ' + email,
-      body: email + ' pagó ' + prod.precio + ' (' + prod.nombre + '), pedido ' + pedido + '. Ya tiene acceso a la plataforma.\n'
-        + 'Escríbele por WhatsApp en menos de 24 horas hábiles para arrancar su implementación.' });
+  if (prod.avisar) {                 // Nivel 3: aviso al equipo con los datos de contacto que dio en PayPal
+    const pg = orden.payer || {}, nom = pg.name || {};
+    const nombre = [nom.given_name, nom.surname].filter(String).join(' ');
+    const tel = ((pg.phone || {}).phone_number || {}).national_number || '';
+    MailApp.sendEmail({ to: RESPONDER_A, name: REMITENTE, subject: '[NIVEL 3] Pago recibido · ' + (nombre || email),
+      body: 'Nuevo cliente del Nivel 3 (' + prod.nombre + ', ' + prod.precio + ').\n\n'
+        + 'Nombre: ' + (nombre || 'no lo dio') + '\nCorreo del registro: ' + email + '\nCorreo de PayPal: ' + (pagador || 'el mismo')
+        + '\nTeléfono: ' + (tel || 'no lo dio en PayPal') + '\nPedido de PayPal: ' + pedido + '\n\n'
+        + 'Ya tiene acceso a la plataforma. Contáctalo en menos de 24 horas hábiles para arrancar su implementación y su Cerebro.' });
   }
   return 'enviado';
 }
