@@ -45,7 +45,7 @@ const KIT = {
   LINK_AGENTE: 'https://profitaisystem.gerardovilla.mx/descargas/pas-diagnostico-rentabilidad-v1-8-10.zip',
   LINK_GUIA: 'https://profitaisystem.gerardovilla.mx/descargas/guia-de-reportes-profit-ai-system.pdf',
   LINK_EXCEL: 'https://profitaisystem.gerardovilla.mx/descargas/plantilla-de-costos-profit-ai-system.xlsx',
-  LINK_SIGUIENTE: 'https://profitaisystem.gerardovilla.mx/acceso.html#vsl',
+  LINK_SIGUIENTE: 'https://profitaisystem.gerardovilla.mx/sistema.html#niveles',   // botón "Ver qué sigue": los 3 niveles
 };
 // Lo que se vende por PayPal, según el monto cobrado. curso = slug del curso en la plataforma de cursos.
 // Los montos deben ser los mismos que N1_MONTO y N2_MONTO en assets/config.js del sitio.
