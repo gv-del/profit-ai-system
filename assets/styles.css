@@ -408,3 +408,103 @@ body[data-pagina="inicio"] .btn-glow:hover::after{background-position:-50% 0}
 
 /* Video del Nivel 1 dentro de su tarjeta */
 .pack .video-n1{border-radius:14px;overflow:hidden;padding:0}
+
+/* ==== Robots de la portada (assets/robots.js) ==== */
+/* El de Rentabilidad se asoma sobre el formulario */
+.ih-form-box{position:relative;width:100%;max-width:640px;margin-top:84px}
+.ih-form-box .ih-form{margin:0}
+.rj{position:absolute;right:18px;bottom:calc(100% - 8px);width:110px;z-index:2;pointer-events:none}
+.ih-form-box .ih-form{position:relative;z-index:1}
+.rj-rueda{animation:rj-rodar 1.5s cubic-bezier(.2,.8,.3,1) .2s both;transform-origin:50% 60%}
+.rj-rueda svg,.rj-manos{display:block;width:100%;height:auto;overflow:visible}
+.rj-manos{position:relative;z-index:3;margin-top:-24px;transform:translateY(-2px);animation:rj-manos .4s cubic-bezier(.3,1.6,.5,1) 1.55s both}
+.rj{transform:translateY(0)}
+.rj-ojos{transform:translate(calc(var(--mx,0) * 6px),0);transition:transform .18s ease-out}
+.rj-atento .rj-ojos{transform:translate(calc(var(--mx,0) * 6px),3px)}
+.rj-normal{transform-box:fill-box;transform-origin:center;animation:rb-parpadeo 4.2s 2s infinite}
+.rj-feliz,.rj-signo{opacity:0;transition:opacity .2s}
+.rj-contento .rj-normal{opacity:0}
+.rj-contento .rj-feliz,.rj-contento .rj-signo{opacity:1}
+.rj-contento .rj-boca{opacity:0}
+.rj .rb-luz{animation:rb-luz 2.4s ease-in-out infinite}
+.rj-atento .rb-luz{animation-duration:.6s}
+.rj-cabeza{transform-box:fill-box;transform-origin:50% 100%;animation:rj-asoma 5s ease-in-out 2.2s infinite}
+.rj-salta{animation:rj-salta .7s cubic-bezier(.3,1.5,.5,1)}
+.rj-globo{position:absolute;right:100%;top:6px;margin-right:6px;white-space:nowrap;background:#f2f5fa;color:#0f1b2d;font:700 13px var(--f-body);padding:7px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:rj-globo .45s cubic-bezier(.3,1.6,.5,1) 1.9s both}
+.rj-globo.rj-pop{animation:rj-globo .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rj-rodar{0%{transform:translateX(-420px) rotate(-760deg);opacity:0}12%{opacity:1}78%{transform:translateX(6px) rotate(8deg)}90%{transform:translateX(-2px) rotate(-3deg)}100%{transform:none}}
+@keyframes rj-manos{from{transform:translateY(14px) scaleY(.2);opacity:0}to{transform:translateY(-2px);opacity:1}}
+@keyframes rj-asoma{0%,70%,100%{transform:none}78%{transform:rotate(-7deg)}86%{transform:rotate(6deg)}}
+@keyframes rj-salta{0%,100%{transform:none}40%{transform:translateY(-26px)}70%{transform:translateY(3px)}}
+@keyframes rj-globo{from{transform:scale(.4) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* Los 6 agentes trabajando */
+.rb-escena{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;width:100%;max-width:640px;margin-top:6px}
+.rb-agente{margin:0;display:grid;justify-items:center;gap:2px;text-align:center}
+.rb-caer{width:100%;max-width:92px;animation:rb-caer .95s cubic-bezier(.34,1.5,.6,1) var(--d,0s) both}
+.rb-agente svg{display:block;width:100%;height:auto;overflow:visible}
+.rb-agente figcaption{display:grid;line-height:1.2}
+.rb-agente figcaption b{font:800 12px var(--f-display)}
+.rb-agente figcaption span{font:500 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#b3bfd2}
+.rb-sombra{fill:rgba(0,0,0,.35)}
+.rb-agente g,.rj g{transform-box:fill-box}
+.rb-ojos{transform-origin:center;animation:rb-parpadeo 4.5s calc(var(--d,0s) + 1.4s) infinite}
+.rb-luz{animation:rb-luz 2.4s ease-in-out infinite}
+@keyframes rb-caer{0%{transform:translateY(-180px);opacity:0}25%{opacity:1}70%{transform:translateY(0) scale(1.08,.9)}85%{transform:translateY(-6px) scale(.97,1.03)}100%{transform:none}}
+@keyframes rb-parpadeo{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes rb-luz{0%,100%{opacity:1}50%{opacity:.45}}
+/* El de Merca: grita su anuncio con el megáfono */
+.rb-merca .rb-todo{transform-origin:50% 100%;animation:rb-bota 1.1s ease-in-out infinite}
+.rb-merca .rb-ondas path{opacity:0;animation:rb-onda 1.1s ease-out infinite}
+.rb-merca .rb-ondas .o2{animation-delay:.25s}
+@keyframes rb-bota{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes rb-onda{0%{opacity:0;transform:translateX(-4px)}30%{opacity:1}100%{opacity:0;transform:translateX(6px)}}
+/* El de Nuevos Clientes: busca con la lupa y encuentra */
+.rb-clientes .rb-herr{transform-origin:20% 80%;animation:rb-busca 2.6s ease-in-out infinite}
+.rb-clientes .rb-cabeza{transform-origin:50% 100%;animation:rb-mira 2.6s ease-in-out infinite}
+.rb-clientes .rb-chispa{transform-origin:center;transform:scale(0);animation:rb-chispa 2.6s ease-in-out infinite}
+@keyframes rb-busca{0%,100%{transform:translate(-8px,6px) rotate(-10deg)}50%{transform:translate(2px,-8px) rotate(8deg)}}
+@keyframes rb-mira{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes rb-chispa{0%,45%,100%{transform:scale(0) rotate(0)}55%{transform:scale(1.3) rotate(45deg)}70%{transform:scale(1) rotate(90deg)}85%{transform:scale(0)}}
+/* El Estratega: piensa, se le prende el foco y apunta */
+.rb-estratega .rb-cabeza{transform-origin:50% 100%;animation:rb-piensa 3.6s ease-in-out infinite}
+.rb-estratega .rb-foco{transform-origin:50% 100%;animation:rb-foco 3.6s ease-in-out infinite}
+.rb-estratega .rb-bd{transform-origin:50% 8%;animation:rb-apunta 3.6s ease-in-out infinite}
+@keyframes rb-piensa{0%,30%{transform:rotate(-8deg)}45%,85%{transform:rotate(4deg)}100%{transform:rotate(-8deg)}}
+@keyframes rb-foco{0%,35%{transform:scale(0);opacity:0}45%{transform:scale(1.25);opacity:1}55%,85%{transform:scale(1);opacity:1}95%,100%{transform:scale(0);opacity:0}}
+@keyframes rb-apunta{0%,35%{transform:none}48%,85%{transform:rotate(-150deg)}100%{transform:none}}
+/* El de Contenido: escribe en su hoja */
+.rb-contenido .rb-bd{transform-origin:50% 8%;animation:rb-escribe .5s ease-in-out infinite alternate}
+.rb-contenido .rb-cabeza{transform:translateY(2px) rotate(4deg)}
+.rb-contenido .rb-hoja path{stroke-dasharray:22;stroke-dashoffset:22;animation:rb-linea 3s linear infinite}
+.rb-contenido .rb-hoja .l2{animation-delay:.6s}
+.rb-contenido .rb-hoja .l3{animation-delay:1.2s}
+@keyframes rb-escribe{from{transform:rotate(6deg)}to{transform:rotate(-10deg)}}
+@keyframes rb-linea{0%{stroke-dashoffset:22}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+/* La de Diseño: toma fotos con flash */
+.rb-diseno .rb-camara{transform-origin:center;animation:rb-enfoca 2.8s ease-in-out infinite}
+.rb-diseno .rb-destello{opacity:0;transform-origin:74px 44px;animation:rb-flash 2.8s ease-out infinite}
+.rb-diseno .rb-foto{opacity:0;animation:rb-foto 2.8s ease-out infinite}
+@keyframes rb-enfoca{0%,40%,100%{transform:none}48%{transform:scale(.96) translateY(1px)}}
+@keyframes rb-flash{0%,44%{opacity:0;transform:scale(.3)}48%{opacity:.95;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.3)}}
+@keyframes rb-foto{0%,50%{opacity:0;transform:translate(-14px,-6px) rotate(0)}60%{opacity:1}85%{opacity:1;transform:translate(4px,10px) rotate(12deg)}100%{opacity:0;transform:translate(6px,16px) rotate(14deg)}}
+/* El del Almacén: camina de un lado al otro con su caja */
+.rb-almacen .rb-todo{transform-origin:50% 100%;animation:rb-camina 5s ease-in-out infinite}
+.rb-almacen .rb-pi{animation:rb-paso .35s ease-in-out infinite alternate}
+.rb-almacen .rb-pd{animation:rb-paso .35s ease-in-out .175s infinite alternate}
+.rb-almacen .rb-caja{animation:rb-bota .35s ease-in-out infinite}
+@keyframes rb-camina{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
+@keyframes rb-paso{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+/* No se mueven cuando no se ven ni con "reducir movimiento" */
+.rb-pausa *,.rb-pausa{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .rb-escena *,.rj,.rj *{animation:none!important;transition:none!important}
+  .rb-contenido .rb-hoja path{stroke-dashoffset:0}
+  .rb-diseno .rb-destello,.rb-diseno .rb-foto{opacity:0}
+  .rb-estratega .rb-foco{transform:none;opacity:1}
+}
+@media (min-width:768px){
+  .ih-form-box{margin-top:86px}
+  .rj{width:122px;right:auto;left:calc(100% - 380px);bottom:calc(100% - 8px)}
+  .rb-escena{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+}
