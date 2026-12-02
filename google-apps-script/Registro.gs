@@ -37,7 +37,7 @@ const COLUMNAS = {
 const ACCESO = {
   WHATSAPP: 'https://wa.me/522223288421',   // dudas por WhatsApp
 };
-// ---- Correo gratis: acceso a la plataforma con el Diagnóstico de Rentabilidad ----
+// ---- Correo gratis: un solo botón al registro en la plataforma (Diagnóstico de Rentabilidad) ----
 // Se manda cada vez que alguien deja su correo; se salta si ese correo lo recibió hace menos de 5 minutos.
 // El botón "Crear mi cuenta" lleva el enlace de registro del curso gratis en la plataforma. Ese enlace lleva una clave:
 // va en Propiedades del script como DIAGNOSTICO_REGISTRO_URL, nunca aquí (este archivo es público en GitHub).
@@ -272,7 +272,7 @@ function pruebaAlta() {
 
 // Manda el acceso gratis (Diagnóstico de Rentabilidad en la plataforma) cada vez que la persona deja su correo.
 // Solo evita duplicados seguidos (menos de 5 minutos, p. ej. doble clic). Devuelve: enviado | reciente | sin_enlace
-const ASUNTO_KIT = 'Tu Diagnóstico de Rentabilidad ya está en tu plataforma';
+const ASUNTO_KIT = 'Regístrate aquí: tu Diagnóstico de Rentabilidad gratis';
 function enviarKit(email) {
   const props = PropertiesService.getScriptProperties();
   const clave = 'kit_' + email;
@@ -281,8 +281,7 @@ function enviarKit(email) {
   const registro = props.getProperty('DIAGNOSTICO_REGISTRO_URL');
   if (!registro) { Logger.log('FALTA: DIAGNOSTICO_REGISTRO_URL en Propiedades del script. No se mandó el correo a ' + email); return 'sin_enlace'; }
   MailApp.sendEmail({ to: email, name: REMITENTE, replyTo: RESPONDER_A, subject: ASUNTO_KIT, htmlBody: armarKit(registro),
-    body: 'Tu Diagnóstico de Rentabilidad ya está en tu plataforma. Crea tu cuenta con este mismo correo: ' + registro
-      + ' · Ver los niveles: ' + KIT.LINK_SIGUIENTE + ' · ¿Dudas? WhatsApp: ' + ACCESO.WHATSAPP });
+    body: 'Regístrate aquí con este mismo correo y entra a tu Diagnóstico de Rentabilidad: ' + registro });
   props.setProperty(clave, new Date().toISOString());
   return 'enviado';
 }
@@ -290,9 +289,7 @@ function enviarKit(email) {
 function armarKit(registro) {
   let html = HtmlService.createHtmlOutputFromFile('Kit').getContent();
   Object.keys(KIT).forEach(function (k) { html = html.replace(new RegExp('{{' + k + '}}', 'g'), KIT[k]); });
-  return html.replace(/{{LINK_REGISTRO}}/g, registro || '#')
-    .replace(/{{ENTRAR_DESPUES}}/g, entrarDespues())
-    .replace(/{{WHATSAPP}}/g, ACCESO.WHATSAPP);
+  return html.replace(/{{LINK_REGISTRO}}/g, registro || '#');
 }
 
 // Prueba: te manda el correo gratis a ti (no queda marcado como enviado).
