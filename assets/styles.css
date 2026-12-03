@@ -528,14 +528,9 @@ body[data-pagina="inicio"] .btn-glow:hover::after{background-position:-50% 0}
 .aviso-registro{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:#152338;border:1px solid #ff5a5f;border-radius:14px;padding:12px 14px;color:#f2f5fa;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .aviso-registro .btn{min-height:40px;padding:8px 16px}
 
-/* Niveles: accesos rápidos a cada nivel y subida corta */
-.saltos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 auto 20px;max-width:560px}
-.saltos a{display:grid;gap:2px;justify-items:center;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);text-decoration:none;font-size:13px}
-.saltos a b{font:700 13px var(--f-display);color:var(--orange-soft)}
-.saltos a span{font:800 16px var(--f-display)}
-.saltos a:hover{border-color:var(--orange)}
+/* Niveles: subida corta del Kit al sistema completo */
 .pack{scroll-margin-top:16px}
 .subida-mini{margin:0;font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
 .subida-mini b{color:var(--fg)}
 .subida-mini a{color:var(--orange)}
-@media (min-width:901px){.saltos{display:none}}
+@media (min-width:901px){
