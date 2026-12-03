@@ -67,6 +67,7 @@
   if (promo) {
     var cuentas = [];
     $$('[data-cfg="PRECIO_N1"]' + (P.precio_n2 ? ', [data-cfg="PRECIO_N2"]' : '')).forEach(function (el) {
+      if (el.closest(".saltos")) return;   // los accesos rápidos de arriba solo muestran el precio
       var lista = el.dataset.cfg === "PRECIO_N2" ? precioListaN2 : precioLista;
       if (el.dataset.cfg === "PRECIO_N2") { var pk = el.closest(".pack"); if (pk) pk.classList.add("con-promo"); }
       var tag = document.createElement("span"); tag.className = "promo-precio";
