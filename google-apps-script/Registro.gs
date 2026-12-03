@@ -51,7 +51,7 @@ const MONEDA = 'USD';
 const PRODUCTOS = {
   // El Kit se entrega con el enlace de registro de su curso en la plataforma. El enlace lleva una clave:
   // va en Propiedades del script como KIT_REGISTRO_URL, nunca aquí (este archivo es público en GitHub).
-  '97.00': { nivel: 'Nivel 1', nombre: 'Kit de Utilidad: PPC + Inventario', precio: 'US$97', registro: 'KIT_REGISTRO_URL',
+  '97.00': { nivel: 'Nivel 1', nombre: 'Kit de Utilidad: El de Merca + El del Almacén', precio: 'US$97', registro: 'KIT_REGISTRO_URL',
     agentes: 'El de Merca (PPC) · El del Almacén (Inventario)',
     extra: '' },
   '497.00': { nivel: 'Nivel 2', nombre: 'Profit AI System completo', precio: 'US$497', curso: 'profit-ai-system',
