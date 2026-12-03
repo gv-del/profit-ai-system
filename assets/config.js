@@ -20,11 +20,11 @@ window.CONFIG = {
 
   // ---- Precios ----
   // Todo en dólares (USD).
-  // Nivel 1 · Kit de Utilidad (PPC + Inventario) y Nivel 2 · sistema completo: se pagan con PayPal.
+  // Nivel 1 · Kit de Utilidad (El de Merca + El del Almacén) y Nivel 2 · sistema completo: se pagan con PayPal.
   // Nivel 3 · por cotización (videollamada o WhatsApp), sin precio en la página.
   PRECIO_N1: "US$97",
   PRECIO_N2: "US$497",
-  NOMBRE_N1: "Kit de Utilidad: PPC + Inventario",
+  NOMBRE_N1: "Kit de Utilidad: El de Merca + El del Almacén",
   NOMBRE_N2: "Profit AI System completo",
   // Nivel 3 · Lo hacemos juntos (90 días con Gerardo): pago directo con PayPal (pago.html?nivel=3).
   PRECIO_N3: "US$2,424",
