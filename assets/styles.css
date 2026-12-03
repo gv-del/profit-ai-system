@@ -527,3 +527,10 @@ body[data-pagina="inicio"] .btn-glow:hover::after{background-position:-50% 0}
 /* Aviso si el registro no se pudo guardar (página siguiente) */
 .aviso-registro{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:#152338;border:1px solid #ff5a5f;border-radius:14px;padding:12px 14px;color:#f2f5fa;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .aviso-registro .btn{min-height:40px;padding:8px 16px}
+
+/* Niveles: subida corta del Kit al sistema completo */
+.pack{scroll-margin-top:16px}
+.subida-mini{margin:0;font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
+.subida-mini b{color:var(--fg)}
+.subida-mini a{color:var(--orange)}
+@media (min-width:901px){
