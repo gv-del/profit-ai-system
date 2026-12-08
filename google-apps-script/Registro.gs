@@ -124,8 +124,9 @@ function doPost(e) {
       if (cVis) { const c = hoja.getRange(fila, cVis); c.setValue((Number(c.getValue()) || 0) + 1); }
       if (col('ULTIMA VISITA')) hoja.getRange(fila, col('ULTIMA VISITA')).setValue(ahora);
     }
+    let kit = null;
     if (d.accion === 'registro') {
-      const kit = enviarKit(email);
+      kit = enviarKit(email);
       if (kit === 'enviado' && col('KIT ENVIADO')) {   // la nota guarda cada envío
         const c = hoja.getRange(fila, col('KIT ENVIADO'));
         c.setValue('✔').setNote([c.getNote(), ahora].filter(String).join('\n'));
@@ -147,7 +148,7 @@ function doPost(e) {
       }
       return salida({ ok: true, fila: fila, acceso: envio, pago_confirmado: true });
     }
-    return salida({ ok: true, fila: fila, nuevo: esNuevo });
+    return salida({ ok: true, fila: fila, nuevo: esNuevo, kit: kit });
   } catch (err) {
     return salida({ ok: false, error: String(err) });
   } finally {

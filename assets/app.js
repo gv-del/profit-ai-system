@@ -155,7 +155,12 @@
   if (destino && correo()) {
     var nota = destino.closest(".kit-nota");
     destino.textContent = nota ? "a " + correo() : "a " + correo() + ", el correo que pusiste al registrarte";
-    if (nota) nota.hidden = false;
+    if (nota) {
+      nota.hidden = false;
+      nota.textContent = ls.get("pendiente")
+        ? "Estamos preparando el correo de acceso a tu diagnóstico…"
+        : "Si ya solicitaste tu diagnóstico, busca el correo de acceso y revisa Spam o Promociones.";
+    }
   }
 
   // ---- Eventos de cada página ----
@@ -249,16 +254,24 @@
       hoja("registro", pendiente).catch(function () {
         return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return hoja("registro", pendiente); });
       }).then(function (respuesta) {
-        if (ls.get("pendiente") === pendiente) ls.set("pendiente", "");
         var enLista = ("|" + ls.get("leads") + "|").indexOf("|" + pendiente + "|") >= 0;
         if (!enLista) { meta("Lead", { content_name: "Diagnóstico de Rentabilidad" }); marcarLead(pendiente); }
         if (respuesta && respuesta.ok && respuesta.nuevo !== false && !oaiYaEnviado(pendiente)) {
           if (oai("measure", "lead_created", { type: "customer_action" })) oaiMarcar(pendiente);   // si el píxel falló no se marca como medido
         }
-      }).catch(function () {   // no se guardó: aviso abajo con botón para reintentar (el correo sigue pendiente)
+        if (!respuesta || (respuesta.kit !== "enviado" && respuesta.kit !== "reciente")) throw new Error("kit_no_confirmado");
+        var avisoKit = document.querySelector(".kit-nota");
+        if (avisoKit) {
+          avisoKit.hidden = false;
+          avisoKit.textContent = "Correo de acceso enviado a " + pendiente + ". Ábrelo para registrarte gratis en la plataforma. Si no aparece, revisa Spam o Promociones.";
+        }
+        if (ls.get("pendiente") === pendiente) ls.set("pendiente", "");
+      }).catch(function () {   // No confirmar entrega sin respuesta del servidor; conservar pendiente para reintentar.
+        var avisoKit = document.querySelector(".kit-nota");
+        if (avisoKit) { avisoKit.hidden = false; avisoKit.textContent = "No pudimos confirmar el envío de tu acceso gratis. Reintenta o escríbenos por WhatsApp."; }
         avisoReg = document.createElement("div");
         avisoReg.className = "aviso-registro"; avisoReg.setAttribute("role", "alert");
-        avisoReg.innerHTML = '<span>No pudimos registrar <b></b>. Revisa tu conexión.</span><button type="button" class="btn btn-glow">Reintentar</button>';
+        avisoReg.innerHTML = '<span>No pudimos confirmar el envío a <b></b>. Reintenta o escríbenos por WhatsApp.</span><button type="button" class="btn btn-glow">Reintentar</button>';
         avisoReg.querySelector("b").textContent = pendiente;
         avisoReg.querySelector("button").addEventListener("click", registrar);
         document.body.appendChild(avisoReg);
