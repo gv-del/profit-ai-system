@@ -22,6 +22,8 @@ El registro gratuito también separa el correo guardado del acceso enviado. El b
 
 ## Límites
 
+Revisión posterior de ChatGPT Ads: el sitio público usa un píxel diferente de la única fuente de la cuenta accesible SUMMA PRODUCTS. El recorrido inspeccionado envía lead_created pero no contiene una llamada explícita order_created. Este PR no resuelve esa discrepancia ni garantiza medición de compras en ChatGPT. Identificar primero la cuenta/fuente propietaria; no sustituir identificadores a ciegas.
+
 No se ha verificado si existe un webhook PayPal independiente. El flujo sigue dependiendo del retorno del comprador: cerrar el navegador antes de la notificación necesita cobertura de servidor/webhook. No se declara entrega garantizada ni cinco ventas logradas.
 No cambia precios, ofertas, presupuestos, lista de emails ni campañas.
 
