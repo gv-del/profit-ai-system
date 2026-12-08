@@ -31,14 +31,11 @@
   if (pagina === "sistema") meta("ViewContent", { content_name: "Niveles Profit AI System" });
   if (pagina === "pago") meta("InitiateCheckout", { value: valorPago, currency: "USD", content_name: C.PRODUCTO_PAGO });
 
-  // Lead una sola vez por correo en este navegador (corrección 2026-11-09, pendiente #135):
-  // si la persona vuelve a meter el mismo correo, la hoja no crea fila nueva y Meta tampoco debe contar otro Lead.
-  // Quien se registró antes de este cambio ya tiene su correo guardado: ese Lead ya se mandó.
-  var leadYaEnviado = function (email) { return correo() === email || ("|" + ls.get("leads") + "|").indexOf("|" + email + "|") >= 0; };
+  // El servidor decide si el registro es nuevo, incluso en otro navegador.
   var marcarLead = function (email) { var l = ls.get("leads"); ls.set("leads", l ? l + "|" + email : email); };
 
   // ChatGPT Ads: "lead_created" solo cuando la hoja confirmó que guardó el correo y solo para registros nuevos.
-  // Si la hoja dice nuevo:false (el correo ya existía), no se manda. Si no lo dice, se evita repetir por navegador.
+  // Sin nuevo:true explícito no se infiere una adquisición nueva.
   // oai() devuelve true solo si el píxel existe y la llamada no lanzó error (antes las excepciones se ocultaban y se marcaba igual).
   var oai = function () { try { if (!window.oaiq) return false; window.oaiq.apply(window, arguments); return true; } catch (e) { return false; } };
   var oaiYaEnviado = function (email) { return ("|" + ls.get("oai_leads") + "|").indexOf("|" + email + "|") >= 0; };
@@ -255,8 +252,8 @@
         return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return hoja("registro", pendiente); });
       }).then(function (respuesta) {
         var enLista = ("|" + ls.get("leads") + "|").indexOf("|" + pendiente + "|") >= 0;
-        if (!enLista) { meta("Lead", { content_name: "Diagnóstico de Rentabilidad" }); marcarLead(pendiente); }
-        if (respuesta && respuesta.ok && respuesta.nuevo !== false && !oaiYaEnviado(pendiente)) {
+        if (respuesta && respuesta.ok === true && respuesta.nuevo === true && !enLista) { meta("Lead", { content_name: "Diagnóstico de Rentabilidad" }); marcarLead(pendiente); }
+        if (respuesta && respuesta.ok === true && respuesta.nuevo === true && !oaiYaEnviado(pendiente)) {
           if (oai("measure", "lead_created", { type: "customer_action" })) oaiMarcar(pendiente);   // si el píxel falló no se marca como medido
         }
         if (!respuesta || (respuesta.kit !== "enviado" && respuesta.kit !== "reciente")) throw new Error("kit_no_confirmado");

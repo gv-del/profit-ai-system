@@ -10,14 +10,14 @@ function backend(status){
  return {result:ctx.doPost({postData:{contents:JSON.stringify({token,accion:'registro',email:'test@example.invalid'})}}),cells};
 }
 async function frontend(response){
- const storage=new Map([['pais_correo','test@example.invalid'],['pais_pendiente','test@example.invalid']]);let note={hidden:true,textContent:''},events=[],alerts=[];
+ const storage=new Map([['pais_correo','test@example.invalid'],['pais_pendiente','test@example.invalid']]);let note={hidden:true,textContent:''},events=[],alerts=[],oaiEvents=[];
  const ls={getItem:k=>storage.get(k)||'',setItem:(k,v)=>storage.set(k,v)};
  const ctx={URLSearchParams,location:{search:''},localStorage:ls,sessionStorage:ls,setTimeout:f=>{f();return 1;},clearTimeout(){},window:{CONFIG:{HOJA_URL:'https://example.invalid',NOMBRE_N2:'fixture'},fbq:(...a)=>events.push(a)},document:{body:{dataset:{pagina:'sistema'},appendChild:e=>alerts.push(e)},querySelectorAll:()=>[],querySelector:s=>s==='.kit-nota'?note:null,getElementById:id=>id==='correo-destino'?{textContent:'',closest:()=>note}:null,createElement:()=>({setAttribute(){},querySelector:()=>({textContent:'',addEventListener(){}})})},fetch:async()=>({json:async()=>response})};
- ctx.fbq=ctx.window.fbq;
+ ctx.fbq=ctx.window.fbq;ctx.window.oaiq=(...args)=>oaiEvents.push(args);
  vm.runInNewContext(fs.readFileSync(root+'/assets/app.js','utf8'),ctx);
  const before=note.textContent;
  await new Promise(resolve=>setImmediate(resolve));
- return {storage,note,events,alerts,before};
+ return {storage,note,events,alerts,before,oaiEvents};
 }
 (async()=>{
  const missing=backend('sin_enlace');assert.equal(missing.result.ok,true);assert.equal(missing.result.kit,'sin_enlace');assert.equal(missing.cells.get('2,3'),undefined);
@@ -26,5 +26,12 @@ async function frontend(response){
   const f=await frontend(response);assert.ok(!f.before.includes('enviado'));assert.match(f.note.textContent,/No pudimos confirmar/);assert.equal(f.storage.get('pais_pendiente'),'test@example.invalid');assert.equal(f.events.filter(x=>x[1]==='Lead').length,response.ok?1:0);assert.equal(f.alerts.length,1);
  }
  const sent=await frontend({ok:true,kit:'enviado',nuevo:true});assert.match(sent.note.textContent,/Correo de acceso enviado/);assert.equal(sent.storage.get('pais_pendiente'),'');assert.equal(sent.events.filter(x=>x[1]==='Lead').length,1);
- console.log('7 escenarios de registro/entrega verificados: enlace ausente, envío nuevo, envío reciente, error de registro, fallo de entrega con lead guardado, backend anterior y éxito del recorrido frontend. Sin red ni correos.');
+ for (const response of [{ok:true,kit:'reciente',nuevo:false},{ok:true,kit:'enviado'},{ok:true,kit:'enviado',nuevo:'true'}]) {
+  const repeated=await frontend(response);
+  assert.equal(repeated.events.filter(x=>x[1]==='Lead').length,0,'No contar adquisición sin alta nueva explícita, aunque el navegador no tenga historial');
+  assert.equal(repeated.oaiEvents.filter(x=>x[1]==='lead_created').length,0);
+  assert.match(repeated.note.textContent,/Correo de acceso enviado/,'La entrega no depende de contar adquisición');
+ }
+ assert.equal(sent.oaiEvents.filter(x=>x[1]==='lead_created').length,1);
+ console.log('10 escenarios de registro/entrega verificados: enlace ausente, envío nuevo, envío reciente, error de registro, fallo de entrega con lead guardado, backend anterior y éxito del recorrido frontend. Sin red ni correos.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
